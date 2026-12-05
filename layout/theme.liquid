@@ -286,6 +286,8 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'nekova-base.css' | asset_url | stylesheet_tag }}
+    {{ 'nekova-header.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'nekova-header.js' | asset_url }}" defer="defer"></script>
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}
@@ -328,7 +330,11 @@
     </script>
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  {%- comment -%} Header transparente sobre el hero oscuro: home y productos con el diseño de recorrido (no en ?view=navidad ni ?view=clasico). {%- endcomment -%}
+  {%- assign nk_overlay = false -%}
+  {%- if template.name == 'index' -%}{%- assign nk_overlay = true -%}{%- endif -%}
+  {%- if template.name == 'product' and template.suffix == blank -%}{%- assign nk_overlay = true -%}{%- endif -%}
+  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}{% if nk_overlay %} nk-overlay{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

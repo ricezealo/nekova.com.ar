@@ -645,7 +645,9 @@
         if (hint) {
           var vh = window.innerHeight, y = window.scrollY;
           var inPin = pins.some(function (el) { var rr = el.getBoundingClientRect(); return rr.top < vh * .3 && rr.bottom > vh * 1.15; });
-          if (inPin) {
+          if (inPin && window.matchMedia('(max-width: 989px), (pointer: coarse)').matches) {
+            hint.classList.add('is-on');
+          } else if (inPin) {
             if (Math.abs(y - lastY) > 2 || !hintTimer) { hint.classList.remove('is-on'); clearTimeout(hintTimer); hintTimer = setTimeout(function () { hint.classList.add('is-on'); }, 900); }
           } else { clearTimeout(hintTimer); hintTimer = null; hint.classList.remove('is-on'); }
           lastY = y;

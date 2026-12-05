@@ -74,10 +74,26 @@
     "trust-bar": {
       "type": "nekova-trust-bar",
       "blocks": {
-        "trust-dispatch": {
+        "trust-free": {
           "type": "item",
           "settings": {
             "icon": "truck",
+            "title": "Envío gratis",
+            "text": "desde $55.000"
+          }
+        },
+        "trust-installments": {
+          "type": "item",
+          "settings": {
+            "icon": "card",
+            "title": "3 cuotas sin interés",
+            "text": ""
+          }
+        },
+        "trust-dispatch": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
             "title": "Despacho en el día",
             "text": "antes de las 13:00hs, días hábiles"
           }
@@ -90,12 +106,20 @@
             "text": "para devolverlo"
           }
         },
+        "trust-warranty": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "6 meses de garantía",
+            "text": ""
+          }
+        },
         "trust-payment": {
           "type": "item",
           "settings": {
             "icon": "lock",
             "title": "Pago seguro",
-            "text": "con checkout protegido"
+            "text": ""
           }
         },
         "trust-contact": {
@@ -108,8 +132,11 @@
         }
       },
       "block_order": [
+        "trust-free",
+        "trust-installments",
         "trust-dispatch",
         "trust-returns",
+        "trust-warranty",
         "trust-payment",
         "trust-contact"
       ],

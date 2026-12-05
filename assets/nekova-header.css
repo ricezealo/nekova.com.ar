@@ -1,0 +1,24 @@
+/*
+  Header transparente (páginas con hero oscuro: home y productos con diseño de recorrido).
+  layout/theme.liquid pone la clase nk-overlay en <body>; assets/nekova-header.js mide el header y agrega nk-solid al pasar el hero.
+  El header y la franja de beneficios quedan fijos arriba, encima del hero.
+*/
+body.nk-overlay .section-header { left: 0; position: fixed; right: 0; top: 0; }
+body.nk-overlay .shopify-section:has(> .nk-trust) { left: 0; position: fixed; right: 0; top: var(--nk-header-h, 9.8rem); z-index: 3; }
+.section-header .header-wrapper { transition: background-color .3s ease, box-shadow .3s ease; }
+body.nk-overlay.nk-solid .section-header .header-wrapper { box-shadow: 0 1px 0 var(--nekova-line), 0 .8rem 2.4rem rgba(20, 22, 26, .06); }
+
+/* transparente mientras está sobre el hero (y no hay un menú abierto) */
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .header-wrapper {
+  --color-foreground: 255, 255, 255;
+  background: transparent;
+  border-bottom-color: transparent;
+  color: #fff;
+}
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .header__inline-menu .header__menu-item { color: #fff; }
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .header__inline-menu .header__menu-item:hover,
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .header__inline-menu .header__active-menu-item { color: #b9c8ff; }
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .header__inline-menu .header__active-menu-item { box-shadow: inset 0 -2px 0 #b9c8ff; }
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .header__heading-logo,
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .nekova-header-logo { filter: brightness(0) invert(1); }
+body.nk-overlay:not(.nk-solid) .section-header:not(:has(details[open])) .header__icon { color: #fff; }

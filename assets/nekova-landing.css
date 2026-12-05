@@ -1,6 +1,6 @@
 /* GENERADO por scripts/build-landing.mjs a partir de prototipos/sitio/sitio.css (no editar a mano). */
-.nl { --nl-navy: #0f1b3d; --nl-glow: #7d9bff; --nl-ease: cubic-bezier(.2,.7,.2,1); --nl-top: 10rem; color: var(--nekova-ink); font-family: var(--font-body-family); font-size: 1.6rem; line-height: 1.55; overflow-x: clip; }
-@media (max-width: 989px) { .nl { --nl-top: 7rem; } }
+.nl { --nl-navy: #0f1b3d; --nl-glow: #7d9bff; --nl-ease: cubic-bezier(.2,.7,.2,1); --nl-top: var(--nk-topbar-h, 10rem); color: var(--nekova-ink); font-family: var(--font-body-family); font-size: 1.6rem; line-height: 1.55; overflow-x: clip; }
+@media (max-width: 989px) { .nl { --nl-top: var(--nk-topbar-h, 7rem); } }
 .nl *, .nl *::before, .nl *::after { box-sizing: border-box; }
 .nl img, .nl video { display: block; max-width: 100%; height: auto; }
 .nl h1, .nl h2, .nl h3 { color: inherit; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight, 600); letter-spacing: -.025em; line-height: 1.05; margin: 0; text-wrap: balance; }
@@ -336,11 +336,18 @@
 .nl-stage > img { height: 72%; }
 .nl-clip video, .nl-clip img { height: 100%; }
 .nl-reviews { background: var(--nekova-panel); padding: 8rem 0; }
+.nl-living-imgs figure:nth-child(even) { margin-top: 6rem; }
+.nl-living-imgs figure:nth-child(n+3) { margin-top: -2rem; }
+.nl-living-imgs figure:nth-child(4) { margin-top: 4rem; }
+@media (max-width: 600px) { .nl-living-imgs { grid-template-columns: 1fr 1fr; gap: 1rem; } .nl-living-imgs figure, .nl-living-imgs figure:nth-child(n) { margin-top: 0; border-radius: 1.4rem; } }
+body.nk-overlay .nl-hero { min-height: max(64rem, 100svh); padding-top: calc(var(--nk-topbar-h, 14rem) + 4rem); }
+@media (max-width: 989px) { body.nk-overlay .nl-hero { padding-top: calc(var(--nk-topbar-h, 11rem) + 2rem); } }
 .nl-hint { align-items: center; background: var(--nekova-accent); border-radius: 999px; bottom: 2.4rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); color: #fff; display: flex; font-size: 1.35rem; font-weight: 800; gap: .6rem; left: 50%; opacity: 0; padding: .9rem 1.6rem .9rem 1.8rem; pointer-events: none; position: fixed; transform: translate(-50%, 1rem); transition: opacity .35s, transform .35s var(--nl-ease); z-index: 70; }
 .nl-hint.nl-on { opacity: 1; transform: translate(-50%, 0); }
 .nl-hint svg { animation: nl-nudge 1.2s ease-in-out infinite; }
 @keyframes nl-nudge { 50% { transform: translateY(4px); } }
-body:has(.nl-sticky.nl-on) .nl-hint { bottom: 9.6rem; }
+body:has(.nl-sticky.nl-on) .nl-hint { bottom: 10.4rem; }
+.nl-sticky div b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(.nl-sticky.nl-on) .nk-whatsapp { bottom: 9.6rem; transition: bottom .45s var(--nl-ease); }
 .nl-buy-form .nl-tiers { margin-top: 2.4rem; }
 .nl-tier[hidden] { display: none; }

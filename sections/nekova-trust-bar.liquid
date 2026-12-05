@@ -14,20 +14,16 @@
 </div>
 
 {% style %}
-  .nk-trust { background: var(--nekova-accent-soft); color: var(--nekova-ink); font-family: var(--nekova-font-body); overflow: hidden; }
-  .nk-trust-track { display: flex; justify-content: center; margin: 0 auto; max-width: 1280px; padding: 0 5rem; }
-  .nk-trust-list { display: flex; flex: 1; gap: 2.4rem; justify-content: space-between; list-style: none; margin: 0; padding: 1.4rem 0; }
-  .nk-trust-list[aria-hidden='true'] { display: none; }
-  .nk-trust li { align-items: center; display: flex; font-size: 1.35rem; gap: 1rem; white-space: nowrap; }
+  .nk-trust { background: var(--nekova-accent); color: var(--nekova-on-accent); font-family: var(--nekova-font-body); overflow: hidden; }
+  .nk-trust-track { animation: nk-trust-scroll 40s linear infinite; display: flex; width: max-content; }
+  .nk-trust:hover .nk-trust-track { animation-play-state: paused; }
+  .nk-trust-list { display: flex; flex: none; gap: 4.8rem; list-style: none; margin: 0; padding: 1.2rem 2.4rem; }
+  .nk-trust li { align-items: center; display: flex; font-size: 1.45rem; gap: 1rem; white-space: nowrap; }
+  .nk-trust li::after { content: "✦"; margin-left: 3.8rem; opacity: .55; }
   .nk-trust li strong { font-weight: 800; }
-  .nk-trust svg { color: var(--nekova-accent); flex: 0 0 auto; height: 2.2rem; width: 2.2rem; }
-  @media screen and (max-width: 1199px) {
-    .nk-trust-track { justify-content: flex-start; max-width: none; padding: 0; width: max-content; }
-    .nk-trust-list, .nk-trust-list[aria-hidden='true'] { display: flex; flex: none; gap: 3.2rem; padding: 1.2rem 1.6rem; }
-    .nk-trust-track { animation: nk-trust-scroll 28s linear infinite; }
-    .nk-trust:hover .nk-trust-track { animation-play-state: paused; }
-  }
-  @media screen and (max-width: 1199px) and (prefers-reduced-motion: reduce) {
+  .nk-trust svg { color: currentColor; flex: 0 0 auto; height: 2rem; width: 2rem; }
+  @media screen and (max-width: 749px) { .nk-trust-list { gap: 3.2rem; padding: 1rem 1.6rem; } .nk-trust li { font-size: 1.3rem; } .nk-trust li::after { margin-left: 2.4rem; } }
+  @media (prefers-reduced-motion: reduce) {
     .nk-trust { overflow-x: auto; }
     .nk-trust-track { animation: none; }
     .nk-trust-list[aria-hidden='true'] { display: none; }
@@ -42,7 +38,7 @@
 {
   "name": "Nekova · beneficios",
   "class": "nekova-trust-bar-section",
-  "max_blocks": 6,
+  "max_blocks": 8,
   "blocks": [
     {
       "type": "item",

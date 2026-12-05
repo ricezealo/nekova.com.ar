@@ -59,7 +59,7 @@
     var hint = $('[data-nl-hint]');
     if (hint) document.body.appendChild(hint);
     var pinned = function () { return $$('[data-nl-say], [data-nl-hscroll].nl-is-pinned, [data-nl-chapters], .nl-story-grid'); };
-    var hintTimer = null, lastY = window.scrollY;
+    var hintTimer = null, lastY = window.scrollY, mobile = window.matchMedia('(max-width: 989px), (pointer: coarse)');
 
     // desplazamiento horizontal fijo (escritorio)
     var hs = $('[data-nl-hscroll]'), track = $('[data-nl-htrack]');
@@ -99,8 +99,11 @@
       }
       if (hint) {
         var inPin = pinned().some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * .3 && r.bottom > vh * 1.15; });
-        if (inPin) {
-          // aparece si la persona se detiene un momento dentro de una parte fija
+        if (inPin && mobile.matches) {
+          // en el celular se muestra apenas se entra a una parte fija
+          hint.classList.add('nl-on');
+        } else if (inPin) {
+          // en la compu aparece si la persona se detiene un momento dentro de una parte fija
           if (Math.abs(y - lastY) > 2) { hint.classList.remove('nl-on'); clearTimeout(hintTimer); hintTimer = setTimeout(function () { hint.classList.add('nl-on'); }, 900); }
           else if (!hintTimer) hintTimer = setTimeout(function () { hint.classList.add('nl-on'); }, 900);
         } else { clearTimeout(hintTimer); hintTimer = null; hint.classList.remove('nl-on'); }

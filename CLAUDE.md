@@ -19,6 +19,8 @@ Se venden el **cojín ergonómico en U** (handle `cojin-ortopedico-u`, variantes
 - **"Seguí bajando":** aparece cuando la persona se detiene dentro de una parte fija (la frase, las fotos que se deslizan, las tarjetas apiladas, "Por dentro"). También está en la página de Navidad.
 - **Ojo:** Dawn oculta los `div` vacíos (`div:empty { display: none }`), así que los `div` decorativos necesitan `display: block` con selector más específico.
 - **Ficha anterior:** `nekova-product` queda en `templates/product.clasico.json` (`?view=clasico`), como respaldo y referencia de contenido.
+- **Header transparente:** se aplica en la home y en los productos sin `?view=`; `layout/theme.liquid` les pone la clase `nk-overlay` en `<body>`. El header y la franja de beneficios quedan fijos encima del hero; el header es transparente, con logo y menú en blanco, y `assets/nekova-header.js` le agrega `nk-solid` (fondo blanco) al pasar el hero. Ese script también mide la altura del header en `--nk-topbar-h`, que usan las partes fijas.
+- **Franja de beneficios (`nekova-trust-bar`):** azul, siempre en movimiento de derecha a izquierda, con 7 beneficios. "Envío gratis desde $55.000" está escrito en el bloque, así que si cambia el monto hay que actualizarlo ahí.
 - **Handle del almohadón:** `almohadon-ergonomico-nekova`, cambiado en Shopify en dic. 2026. El viejo `cojin-ortopedico-u` redirige y el tema acepta los dos.
 
 ## Vista local

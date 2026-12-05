@@ -57,9 +57,9 @@ const PRODUCTS = {
       ['product-media-cojin-ortopedico-real-uso-02.jpg', 'En banquetas', 'Los laterales te dan apoyo aunque la silla sea simple.'],
       ['product-media-cojin-ortopedico-momento-silla-ruedas.jpg', 'En la silla de ruedas', 'Más comodidad para las horas sentado.'],
       ['product-media-cojin-ortopedico-momento-colectivo.jpg', 'En el trabajo', 'Choferes, guardias, cajeros: horas en el mismo asiento.'] ] },
-    living: { eyebrow: 'En el living', title: 'Tu sillón, *más cómodo.', lead: 'Para ver una película, el partido o la novela sin estar acomodándote a cada rato. Lo apoyás en el sillón y te sentás.',
+    living: { eyebrow: 'En casa y en el auto', title: 'Tu sillón, *más cómodo.', lead: 'Para ver una película, el partido o la novela sin estar acomodándote a cada rato. Y también en la silla de ruedas, la del comedor o el auto: lo apoyás y te sentás.',
       points: ['Lo ponés y lo sacás en un segundo', 'Los laterales te mantienen en tu lugar', 'Funda con cierre, se saca para lavarla'],
-      images: [['product-media-cojin-ortopedico-sillon-antes-despues.jpg', 'Un hombre en el sillón sin el almohadón y con el almohadón'], ['product-media-cojin-ortopedico-sillon-tele.jpg', 'Una mujer mirando la tele sentada en el sillón sobre el almohadón']] },
+      images: [['product-media-cojin-ortopedico-sillon-antes-despues.jpg', 'Un hombre en el sillón sin el almohadón y con el almohadón', 985], ['product-media-cojin-ortopedico-sillon-tele.jpg', 'Una mujer mirando la tele sentada en el sillón sobre el almohadón', 985], ['product-media-cojin-ortopedico-uso-sillas.jpg', 'Una pareja mayor sentada sobre el almohadón, él en silla de ruedas y ella en una silla, y el almohadón en distintos asientos', 985], ['product-media-cojin-ortopedico-uso-auto.jpg', 'Una pareja en el auto, ella sentada sobre el almohadón, y el almohadón en distintos asientos', 1125]] },
     real: { lead: 'Lo grabamos nosotros, en casa, con el mismo almohadón que te llega. Sin modelos ni efectos.', items: [
       ['v', 'cojin-real-silla.mp4', 'cojin-real-silla-poster.jpg', 'Lo apoyás y te sentás'], ['v', 'cojin-real-espuma.mp4', 'cojin-real-espuma-poster.jpg', 'La espuma vuelve a su forma'], ['v', 'cojin-real-funda.mp4', 'cojin-real-funda-poster.jpg', 'Funda con cierre'] ] },
     math: { title: 'Más cómodo, *sin cambiar la silla.', rows: [['Silla ergonómica nueva', 'desde $ 300.000', 100], ['Almohadón Nekova', '{{ nl_price | money_without_trailing_zeros }}', 22]], note: 'Precio de referencia de una silla ergonómica nueva en tiendas de Argentina. Puede variar.' },
@@ -180,7 +180,7 @@ ${say(...p.say)}
 <div class="hscroll-track" data-htrack>${p.places.items.map(([img, h, t], i) => `<article class="place"><img src="${A(img)}" alt="${h}" loading="lazy" width="900" height="1125"><div>${p.places.numbered ? `<span class="num">PASO ${i + 1}</span>` : ''}<h3>${h}</h3><p>${t}</p></div></article>`).join('')}</div></div></section>
 ${p.living ? `<section class="living"><div class="wrap living-grid"><div class="living-text rv"><span class="eyebrow">${p.living.eyebrow}</span><h2 class="sec-title">${hl(p.living.title)}</h2><p class="sec-lead">${p.living.lead}</p>
 <ul>${p.living.points.map((t) => `<li>${svg(IC.check, 20)}${t}</li>`).join('')}</ul><a class="btn btn--primary" href="#nl-comprar">Elegí el tuyo ${svg(IC.arrow, 20)}</a></div>
-<div class="living-imgs">${p.living.images.map(([src, alt], i) => `<figure class="rv" style="--d:${.1 + i * .15}s"><img src="${A(src)}" alt="${alt}" width="900" height="985" loading="lazy"></figure>`).join('')}</div></div></section>` : ''}
+<div class="living-imgs">${p.living.images.map(([src, alt, h], i) => `<figure class="rv" style="--d:${.1 + (i % 2) * .15}s"><img src="${A(src)}" alt="${alt}" width="900" height="${h || 985}" loading="lazy"></figure>`).join('')}</div></div></section>` : ''}
 ${real(p.real)}
 <section class="math"><div class="wrap math-grid ${p.math ? 'two' : 'one'}">
 ${p.math ? `<div class="rv" data-bars><span class="eyebrow">Hacé la cuenta</span><h2 class="sec-title">${hl(p.math.title)}</h2><div class="bars">${p.math.rows.map(([l, v, w], i) => `<div class="bar-row${i === p.math.rows.length - 1 ? ' us' : ''}"><header><span>${l}</span><b>${v}</b></header><div class="bar"><i style="--w:${w}%"></i></div></div>`).join('')}</div><p class="note">${p.math.note}</p></div>` : ''}
@@ -237,7 +237,7 @@ const homeBody = () => {
 <section class="chapters" id="nl-productos" data-chapters><div class="wrap"><div class="chapters-head rv"><span class="eyebrow">Nuestros productos</span><h2 class="sec-title">Para cada momento <span class="hl">de tu día.</span></h2></div>${chapters}</div></section>
 ${say('Pequeños cambios.', 'Días más cómodos.')}
 <section class="trust on-dark"><div class="wrap"><div class="split-head rv"><div><span class="eyebrow">Comprá tranquilo</span><h2 class="sec-title">Sin letra chica.</h2></div><p class="sec-lead">Datos reales de cómo compramos y enviamos.</p></div>
-${statsGrid([[10, '', 'días', 'Para devolverlo si no te convence'], [6, '', 'meses', 'De garantía por fallas de fábrica'], [5, '', 'días', 'Hábiles como máximo para que te llegue'], [3, '', 'cuotas', 'Sin interés con Mercado Pago']])}</div></section>
+${statsGrid([[10, '', 'días', 'Para devolverlo si no te convence'], [6, '', 'meses', 'De garantía por fallas de fábrica'], [5, '', 'días', 'Hábiles como máximo para que te llegue'], [3, '', 'cuotas', 'Sin interés']])}</div></section>
 {%- if section.blocks.size > 0 -%}<div class="reviews" data-nk-reviews><div class="wrap" data-nk-reviews-inner>{%- for block in section.blocks -%}{% render block %}{%- endfor -%}</div></div>{% render 'nekova-reviews-guard' %}{%- endif -%}
 ${real({ lead: 'Todo lo que ves lo grabamos nosotros, con los mismos productos que te llegan a tu casa.', items: [['v', 'cojin-real-espuma.mp4', 'cojin-real-espuma-poster.jpg', 'Almohadón'], ['v', 'plantillas-real-flex.mp4', 'plantillas-real-flex-poster.jpg', 'Plantillas'], ['v', 'cojin-real-silla.mp4', 'cojin-real-silla-poster.jpg', 'En tu silla']] }, 'Nada de *fotos de catálogo.')}
 ${steps()}${faq([['¿Cuánto tarda el envío?', 'Despachamos en el día si comprás antes de las 13:00hs en días hábiles. Llega por Correo Argentino en 2 a 5 días hábiles, con seguimiento.'], ['¿El envío es gratis?', '{% if nl_free > 0 %}Sí, en compras desde {{ nl_free | money_without_trailing_zeros }}, a todo el país.{% else %}El costo se calcula según tu destino y lo ves en el checkout antes de pagar.{% endif %}'], ['¿Cómo pago?', 'Con tarjeta de crédito, débito o Mercado Pago{% if nl_inst > 0 %}, hasta {{ nl_inst }} cuotas sin interés{% endif %}.'], ['¿Puedo devolver un producto?', 'Tenés 10 días desde la compra para devolverlo. Las plantillas, sin usar ni recortar. Además, todos tienen 6 meses de garantía por fallas de fábrica.'], ['¿Cómo me comunico con ustedes?', 'Por WhatsApp{% if settings.nekova_whatsapp != blank %} al {{ settings.nekova_whatsapp }}{% endif %} o por email a {{ settings.nekova_email | default: shop.email }}.']], 'Lo que nos *preguntan.', 'preguntas-frecuentes')}
@@ -297,8 +297,8 @@ let css = src.join('\n')
   .replace('.nl-story-media { position: sticky; top: 14vh; height: 72vh;', '.nl-story-media { position: sticky; top: calc(var(--nl-top) + 4vh); height: 68vh;')
   .replace('.nl-buy-visual { position: sticky; top: 10rem; }', '.nl-buy-visual { position: sticky; top: calc(var(--nl-top) + 2rem); }');
 const base = `/* GENERADO por scripts/build-landing.mjs a partir de prototipos/sitio/sitio.css (no editar a mano). */
-.nl { --nl-navy: #0f1b3d; --nl-glow: #7d9bff; --nl-ease: cubic-bezier(.2,.7,.2,1); --nl-top: 10rem; color: var(--nekova-ink); font-family: var(--font-body-family); font-size: 1.6rem; line-height: 1.55; overflow-x: clip; }
-@media (max-width: 989px) { .nl { --nl-top: 7rem; } }
+.nl { --nl-navy: #0f1b3d; --nl-glow: #7d9bff; --nl-ease: cubic-bezier(.2,.7,.2,1); --nl-top: var(--nk-topbar-h, 10rem); color: var(--nekova-ink); font-family: var(--font-body-family); font-size: 1.6rem; line-height: 1.55; overflow-x: clip; }
+@media (max-width: 989px) { .nl { --nl-top: var(--nk-topbar-h, 7rem); } }
 .nl *, .nl *::before, .nl *::after { box-sizing: border-box; }
 .nl img, .nl video { display: block; max-width: 100%; height: auto; }
 .nl h1, .nl h2, .nl h3 { color: inherit; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight, 600); letter-spacing: -.025em; line-height: 1.05; margin: 0; text-wrap: balance; }
@@ -315,11 +315,18 @@ const extra = `
 .nl-stage > img { height: 72%; }
 .nl-clip video, .nl-clip img { height: 100%; }
 .nl-reviews { background: var(--nekova-panel); padding: 8rem 0; }
+.nl-living-imgs figure:nth-child(even) { margin-top: 6rem; }
+.nl-living-imgs figure:nth-child(n+3) { margin-top: -2rem; }
+.nl-living-imgs figure:nth-child(4) { margin-top: 4rem; }
+@media (max-width: 600px) { .nl-living-imgs { grid-template-columns: 1fr 1fr; gap: 1rem; } .nl-living-imgs figure, .nl-living-imgs figure:nth-child(n) { margin-top: 0; border-radius: 1.4rem; } }
+body.nk-overlay .nl-hero { min-height: max(64rem, 100svh); padding-top: calc(var(--nk-topbar-h, 14rem) + 4rem); }
+@media (max-width: 989px) { body.nk-overlay .nl-hero { padding-top: calc(var(--nk-topbar-h, 11rem) + 2rem); } }
 .nl-hint { align-items: center; background: var(--nekova-accent); border-radius: 999px; bottom: 2.4rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); color: #fff; display: flex; font-size: 1.35rem; font-weight: 800; gap: .6rem; left: 50%; opacity: 0; padding: .9rem 1.6rem .9rem 1.8rem; pointer-events: none; position: fixed; transform: translate(-50%, 1rem); transition: opacity .35s, transform .35s var(--nl-ease); z-index: 70; }
 .nl-hint.nl-on { opacity: 1; transform: translate(-50%, 0); }
 .nl-hint svg { animation: nl-nudge 1.2s ease-in-out infinite; }
 @keyframes nl-nudge { 50% { transform: translateY(4px); } }
-body:has(.nl-sticky.nl-on) .nl-hint { bottom: 9.6rem; }
+body:has(.nl-sticky.nl-on) .nl-hint { bottom: 10.4rem; }
+.nl-sticky div b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(.nl-sticky.nl-on) .nk-whatsapp { bottom: 9.6rem; transition: bottom .45s var(--nl-ease); }
 .nl-buy-form .nl-tiers { margin-top: 2.4rem; }
 .nl-tier[hidden] { display: none; }
