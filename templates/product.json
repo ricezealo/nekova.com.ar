@@ -10,7 +10,7 @@
 {
   "sections": {
     "main": {
-      "type": "nekova-product",
+      "type": "nekova-landing",
       "blocks": {
         "judge_me_reviews_cards_carousel_hQzwpg": {
           "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
@@ -51,14 +51,7 @@
       "block_order": [
         "judge_me_reviews_cards_carousel_hQzwpg"
       ],
-      "settings": {
-        "combo_heading": "Completá tu compra",
-        "combo_note": "",
-        "product": "",
-        "launch_heading": "",
-        "payment_note": "",
-        "shipping_note": ""
-      }
+      "settings": {}
     },
     "disclosures": {
       "type": "disclosures",

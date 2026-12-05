@@ -1,7 +1,7 @@
 {%- liquid
   assign list_product = section.settings.product
   if list_product == blank
-    assign list_product = all_products['cojin-ortopedico-u']
+    assign list_product = all_products['almohadon-ergonomico-nekova']
   endif
   assign percent = section.settings.discount_percent | default: 15
   assign price_factor = 100 | minus: percent

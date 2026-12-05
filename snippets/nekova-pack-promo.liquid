@@ -1,0 +1,44 @@
+{%- comment -%}
+  Aviso de la promo por cantidad (grupo "Nekova · promo pack") en la ficha del producto de la promo.
+  Uso: {% render 'nekova-pack-promo', product: featured_product %}
+  Se oculta en el navegador cuando pasa la fecha de fin. El descuento real lo aplica Shopify en el carrito.
+{%- endcomment -%}
+{%- if settings.nekova_pack_enabled and product.handle == settings.nekova_pack_handle and template.suffix != settings.nekova_pack_view -%}
+  {%- assign pack_min = settings.nekova_pack_min | default: 2 -%}
+  {%- assign pack_unit = settings.nekova_pack_unit_price | default: 0 | times: 100 -%}
+  {%- if pack_unit > 0 -%}
+    {%- assign pack_total = pack_unit | times: pack_min -%}
+    {%- assign pack_end = settings.nekova_pack_end -%}
+    {%- assign pack_day = pack_end | slice: 8, 2 -%}
+    {%- assign pack_month = pack_end | slice: 5, 2 -%}
+    <div class="nekova-pack-note" data-nekova-pack-end="{{ pack_end | escape }}">
+      <span class="nekova-pack-note__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg>
+      </span>
+      <p>
+        <strong>{{ settings.nekova_pack_name | escape }}:</strong>
+        llevando {{ pack_min }}, pagás {{ pack_total | money_without_trailing_zeros }} ({{ pack_unit | money_without_trailing_zeros }} c/u). Se aplica sola en el carrito{% if pack_day != blank %}, hasta el {{ pack_day }}/{{ pack_month }}{% endif %}.
+        {%- if settings.nekova_pack_view != blank %} <a href="{{ product.url }}?view={{ settings.nekova_pack_view | url_encode }}">Ver la promo</a>{% endif -%}
+      </p>
+    </div>
+    <script>
+      (function () {
+        document.querySelectorAll('[data-nekova-pack-end]').forEach(function (el) {
+          if (el.dataset.nekovaPackInitialized) return;
+          el.dataset.nekovaPackInitialized = 'true';
+          var end = new Date(el.dataset.nekovaPackEnd).getTime();
+          if (!isNaN(end) && Date.now() > end) el.hidden = true;
+        });
+      })();
+    </script>
+    {%- style -%}
+      .nekova-pack-note { align-items: flex-start; background: var(--nekova-warm-soft); border: 1px dashed var(--nekova-warm); border-radius: var(--nekova-radius); display: flex; gap: 1rem; margin: 0 0 2rem; padding: 1.2rem 1.4rem; }
+      .nekova-pack-note[hidden] { display: none; }
+      .nekova-pack-note__icon { color: var(--nekova-warm); flex: none; line-height: 0; margin-top: .1rem; }
+      .nekova-pack-note p { color: var(--nekova-ink); font-size: 1.45rem; line-height: 1.45; margin: 0; }
+      .nekova-pack-note strong { color: var(--nekova-warm); }
+      .nekova-pack-note p a { color: var(--nekova-warm); font-weight: 800; text-underline-offset: .2em; white-space: nowrap; }
+      .nekova-pack-note a:focus-visible { outline: 2px solid var(--nekova-accent); outline-offset: 2px; }
+    {%- endstyle -%}
+  {%- endif -%}
+{%- endif -%}

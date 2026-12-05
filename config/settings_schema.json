@@ -54,6 +54,20 @@
     ]
   },
   {
+    "name": "Nekova · promo pack",
+    "settings": [
+      { "type": "paragraph", "content": "Promo por cantidad de un producto (ej. 2 almohadones por $ 99.000). El descuento real es un descuento automático de Shopify (monto fijo por artículo, mínimo de unidades, con fecha de fin); acá solo se define qué se muestra. Pasada la fecha de fin, los avisos se ocultan solos." },
+      { "type": "checkbox", "id": "nekova_pack_enabled", "label": "Activar avisos de la promo", "default": false },
+      { "type": "text", "id": "nekova_pack_name", "label": "Nombre", "default": "Promo de Navidad" },
+      { "type": "text", "id": "nekova_pack_handle", "label": "Producto (identificador)", "info": "Ej. almohadon-ergonomico-nekova", "default": "almohadon-ergonomico-nekova" },
+      { "type": "number", "id": "nekova_pack_min", "label": "Desde cuántas unidades", "default": 2 },
+      { "type": "number", "id": "nekova_pack_unit_price", "label": "Precio por unidad con la promo (ARS)", "default": 49500 },
+      { "type": "number", "id": "nekova_pack_max", "label": "Máximo de unidades en la página de la promo", "default": 4 },
+      { "type": "text", "id": "nekova_pack_end", "label": "Fin (fecha y hora)", "info": "Formato 2026-12-15T23:59:59-03:00 (hora de Argentina). Tiene que coincidir con la fecha de fin del descuento.", "default": "2026-12-15T23:59:59-03:00" },
+      { "type": "text", "id": "nekova_pack_view", "label": "Plantilla de la página de la promo", "info": "La página de la promo es el producto con ?view=<esto>. Ej. navidad (plantilla product.navidad). Vacío: el aviso no lleva link.", "default": "navidad" }
+    ]
+  },
+  {
     "name": "Nekova · ventas",
     "settings": [
       {

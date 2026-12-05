@@ -1,0 +1,247 @@
+{%- comment -%}
+  Página de producto con diseño de recorrido (el del prototipo prototipos/sitio).
+  El contenido de cada producto sale de snippets/nekova-landing-content.liquid (generado por scripts/build-landing.mjs);
+  acá está la compra real: cantidades/packs, opciones por unidad, stock, lista de espera y agregar al carrito.
+  Packs: almohadón → promo "Nekova · promo pack" (si está activa); plantillas → precios por cantidad (mismos que los descuentos automáticos de Shopify).
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  assign v = p.selected_or_first_available_variant
+  assign unit_cents = v.price
+  assign compare_cents = v.compare_at_price | default: 0
+  assign key = ''
+  assign unit_name = 'Unidad'
+  assign unit_plural = 'unidades'
+  assign choose = 'Elegí el tuyo'
+  assign buy_sub = p.description | strip_html | truncatewords: 30
+  assign hint = ''
+  assign tiers = ''
+  assign returns = '<b>10 días</b> para devolverlo'
+  assign img_map = ''
+  case p.handle
+    when 'cojin-ortopedico-u', 'almohadon-ergonomico-nekova'
+      assign key = 'almohadon'
+      assign unit_name = 'Almohadón'
+      assign unit_plural = 'almohadones'
+      assign buy_sub = 'Espuma viscoelástica, ranura en U y funda transpirable con cierre. 48 × 38 × 12 cm.'
+      assign img_map = 'azul=product-media-cojin-ortopedico-02.jpg;*=product-media-cojin-ortopedico-01.jpg'
+    when 'plantillas-multitalle'
+      assign key = 'plantillas'
+      assign unit_name = 'Par'
+      assign unit_plural = 'pares'
+      assign choose = 'Elegí las tuyas'
+      assign buy_sub = 'Se venden por par. Elegí color y rango de talle; después las recortás a tu número.'
+      assign hint = 'Recortalas usando de molde la plantilla de tu calzado: las líneas de talle son una guía.'
+      assign tiers = '1::1 par::Para tus zapatillas de todos los días::0::||2::2 pares::Combiná colores y talles::1500000::||3::3 pares::Para toda la familia::1200000::Mejor precio'
+      assign returns = '<b>10 días</b> para devolverlas sin usar'
+      assign img_map = 'negro=product-media-plantillas-negro.jpg;gris=product-media-plantillas-gris.jpg;naranja=product-media-plantillas-naranja.jpg'
+    when 'almohada-nekova-somnia'
+      assign key = 'somnia'
+      assign unit_name = 'Almohada'
+      assign unit_plural = 'almohadas'
+      assign choose = 'Elegí la tuya'
+      assign buy_sub = 'Espuma viscoelástica con contorno de mariposa. 65 × 37,9 cm y 13,3 cm de alto. Llega enrollada y al vacío.'
+      assign returns = '<b>10 días</b> para devolverla'
+  endcase
+
+  assign pack_on = false
+  if settings.nekova_pack_enabled and p.handle == settings.nekova_pack_handle and settings.nekova_pack_unit_price > 0
+    assign pack_on = true
+    assign pack_min = settings.nekova_pack_min | default: 2
+    assign pack_max = settings.nekova_pack_max | default: 4
+    if pack_max < pack_min
+      assign pack_max = pack_min
+    endif
+    assign pack_cents = settings.nekova_pack_unit_price | times: 100
+  endif
+
+  assign inst = settings.nekova_installments_count | default: 0
+  assign inst_min = settings.nekova_installments_min | default: 0 | times: 100
+  assign free_from = settings.nekova_free_shipping_threshold | default: 0 | times: 100
+
+  assign hero_img = ''
+  if img_map != blank
+    assign rules = img_map | split: ';'
+    for r in rules
+      assign rr = r | split: '='
+      if rr[0] == '*'
+        assign hero_img = rr[1] | asset_url
+      endif
+    endfor
+  endif
+  if hero_img == blank
+    if v.featured_image
+      assign hero_img = v.featured_image | image_url: width: 1200
+    elsif p.featured_image
+      assign hero_img = p.featured_image | image_url: width: 1200
+    endif
+  endif
+  if key == 'plantillas'
+    assign hero_img = 'product-media-plantillas-negro.jpg' | asset_url
+  endif
+-%}
+
+{{ 'nekova-landing.css' | asset_url | stylesheet_tag }}
+<div class="nl nl-product" data-nl data-nl-pack-end="{% if pack_on %}{{ settings.nekova_pack_end | escape }}{% endif %}" data-nl-cart="{{ routes.cart_url }}" data-nl-add="{{ routes.cart_add_url }}.js" data-nl-inst="{{ inst }}" data-nl-inst-min="{{ inst_min }}" data-nl-free="{{ free_from }}">
+
+  {%- if key != blank -%}
+    {% render 'nekova-landing-content', product: p, key: key, part: 'top' %}
+  {%- else -%}
+    <section class="nl-hero" data-nl-hero>
+      <div class="nl-wrap">
+        <div>
+          <span class="nl-hero-pill"><b></b> Nekova</span>
+          <h1><span><em style="--d:.15s">{{ p.title | escape }}</em></span></h1>
+          <p class="nl-hero-lead nl-fade-in" style="--d:.5s">{{ p.description | strip_html | truncatewords: 40 }}</p>
+          <div class="nl-hero-ctas nl-fade-in" style="--d:.7s"><a class="nl-btn nl-btn--primary" href="#nl-comprar">Comprar</a></div>
+        </div>
+        <div class="nl-stage"><div class="nl-stage-ring" aria-hidden="true"></div><div class="nl-stage-disc" aria-hidden="true"></div>{% if hero_img != blank %}<img src="{{ hero_img }}" alt="{{ p.title | escape }}" width="1200" height="1200">{% endif %}</div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Compra {%- endcomment -%}
+  <section class="nl-buy" id="nl-comprar" data-nl-buy>
+    <div class="nl-wrap nl-buy-grid">
+      <div class="nl-buy-visual nl-rv"><span class="nl-xn" data-nl-xn>×2</span>{% if hero_img != blank %}<img src="{{ hero_img }}" alt="{{ p.title | escape }} en la opción elegida" width="1200" height="1200" data-nl-buy-img>{% endif %}</div>
+      <div class="nl-buy-form nl-rv" style="--d:.1s">
+        <span class="nl-eyebrow">{{ choose }}</span>
+        <h2>{{ p.title | escape }}</h2>
+        {%- if buy_sub != blank -%}<p class="nl-buy-sub">{{ buy_sub }}</p>{%- endif -%}
+
+        {%- if p.available -%}
+          <form data-nl-form novalidate>
+            {%- assign tier_count = 0 -%}
+            {%- capture tier_html -%}
+              {%- if tiers != blank -%}
+                {%- assign rows = tiers | split: '||' -%}
+                {%- for row in rows -%}
+                  {%- assign c = row | split: '::' -%}
+                  {%- assign n = c[0] | plus: 0 -%}
+                  {%- assign each = c[3] | plus: 0 -%}
+                  {%- if each == 0 -%}{%- assign each = unit_cents -%}{%- endif -%}
+                  {%- assign t_total = each | times: n -%}
+                  {%- assign t_full = unit_cents | times: n -%}
+                  {%- assign t_save = t_full | minus: t_total -%}
+                  {%- assign tier_count = tier_count | plus: 1 -%}
+                  <label class="nl-tier">{% if c[4] != blank %}<span class="nl-badge">{{ c[4] }}</span>{% endif %}<input type="radio" name="nl-tier" value="{{ n }}" data-nl-each="{{ each }}"{% if forloop.first %} checked{% endif %}><span><b>{{ c[1] }}</b><small>{{ c[2] }}</small>{% if t_save > 0 %}<span class="nl-save">Ahorrás {{ t_save | money_without_trailing_zeros }}</span>{% endif %}</span><span class="nl-price"><strong>{{ t_total | money_without_trailing_zeros }}</strong>{% if n > 1 %}<span>{{ each | money_without_trailing_zeros }} c/u</span>{% elsif compare_cents > unit_cents %}<s>{{ compare_cents | money_without_trailing_zeros }}</s>{% endif %}</span></label>
+                {%- endfor -%}
+              {%- elsif pack_on -%}
+                {%- assign tier_count = tier_count | plus: 1 -%}
+                <label class="nl-tier"><input type="radio" name="nl-tier" value="1" data-nl-each="{{ unit_cents }}" checked><span><b>1 {{ unit_name | downcase }}</b><small>Para tu silla de todos los días</small></span><span class="nl-price"><strong>{{ unit_cents | money_without_trailing_zeros }}</strong>{% if compare_cents > unit_cents %}<s>{{ compare_cents | money_without_trailing_zeros }}</s>{% endif %}</span></label>
+                {%- for n in (pack_min..pack_max) -%}
+                  {%- assign t_total = pack_cents | times: n -%}
+                  {%- assign t_full = unit_cents | times: n -%}
+                  {%- assign t_save = t_full | minus: t_total -%}
+                  {%- assign tier_count = tier_count | plus: 1 -%}
+                  <label class="nl-tier" data-nl-pack>{% if forloop.first %}<span class="nl-badge">{{ settings.nekova_pack_name | escape }}</span>{% endif %}<input type="radio" name="nl-tier" value="{{ n }}" data-nl-each="{{ pack_cents }}"><span><b>{{ n }} {{ unit_plural }}</b><small>{% if forloop.first %}Uno para vos y otro para regalar{% elsif forloop.last %}Para toda la familia{% else %}Para sumar uno más{% endif %}</small>{% if t_save > 0 %}<span class="nl-save">Ahorrás {{ t_save | money_without_trailing_zeros }}</span>{% endif %}</span><span class="nl-price"><strong>{{ t_total | money_without_trailing_zeros }}</strong><span>{{ pack_cents | money_without_trailing_zeros }} c/u</span></span></label>
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if tier_count > 1 -%}
+              <fieldset class="nl-tiers"><legend>¿Cuántos{% if key == 'plantillas' %} pares{% endif %}?</legend>{{ tier_html }}</fieldset>
+            {%- else -%}
+              <div class="nl-qty"><span id="nl-qty-label-{{ section.id }}">Cantidad</span><div class="nl-qty-box"><button type="button" data-nl-qty-step="-1" aria-label="Restar uno">−</button><input type="number" min="1" max="10" value="1" data-nl-qty aria-labelledby="nl-qty-label-{{ section.id }}" inputmode="numeric"><button type="button" data-nl-qty-step="1" aria-label="Sumar uno">+</button></div></div>
+            {%- endif -%}
+            <div class="nl-units" data-nl-units></div>
+            <button class="nl-btn nl-btn--primary nl-buy-btn" type="submit" data-nl-submit>{% render 'nekova-icon', icon: 'cart' %}<span data-nl-submit-label>Agregar al carrito</span></button>
+            <p class="nl-buy-cuotas" data-nl-cuotas></p>
+            <p class="nl-buy-error" data-nl-error role="alert" hidden></p>
+          </form>
+        {%- else -%}
+          <div class="nl-waitlist">
+            <p><strong>Sin stock por ahora.</strong> Dejanos tu email y te avisamos apenas vuelva.</p>
+            {%- form 'customer', id: 'NlWaitlist' -%}
+              {%- if form.posted_successfully? -%}
+                <p>¡Listo! Te avisamos por email cuando vuelva.</p>
+              {%- else -%}
+                <input type="hidden" name="contact[tags]" value="back-in-stock, back-in-stock-{{ p.handle }}">
+                <label class="visually-hidden" for="NlWaitlistEmail">Email</label>
+                <input id="NlWaitlistEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="Tu email">
+                <button class="nl-btn nl-btn--primary" type="submit">Avisarme</button>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+
+        {%- if hint != blank -%}<p class="nl-buy-hint">{{ hint }}</p>{%- endif -%}
+        <ul class="nl-assure">
+          <li>{% render 'nekova-icon', icon: 'truck' %}<span>{% if free_from > 0 %}<b>Envío gratis</b> desde {{ free_from | money_without_trailing_zeros }}{% else %}<b>Envío</b> a todo el país{% endif %}, en 2 a 5 días hábiles</span></li>
+          <li>{% render 'nekova-icon', icon: 'return' %}<span>{{ returns }}</span></li>
+          <li>{% render 'nekova-icon', icon: 'shield' %}<span><b>6 meses</b> de garantía</span></li>
+          <li>{% render 'nekova-icon', icon: 'chat' %}<span><b>WhatsApp</b> antes y después</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Datos para el formulario {%- endcomment -%}
+  {%- capture options_json -%}
+    [
+    {%- unless p.has_only_default_variant -%}
+      {%- for option in p.options_with_values -%}
+        {%- assign oh = option.name | handleize -%}
+        {%- assign is_color = false -%}
+        {%- if oh == 'color' or oh == 'colores' -%}{%- assign is_color = true -%}{%- endif -%}
+        {"name": {{ option.name | json }}, "type": {% if is_color %}"color"{% else %}"pill"{% endif %}, "values": [
+          {%- for value in option.values -%}
+            {%- assign vname = value.name | default: value -%}
+            {%- assign vh = vname | handleize -%}
+            {%- assign vimg = '' -%}
+            {%- if img_map != blank -%}
+              {%- assign rules = img_map | split: ';' -%}
+              {%- for r in rules -%}
+                {%- assign rr = r | split: '=' -%}
+                {%- if rr[0] != '*' and vh contains rr[0] -%}{%- assign vimg = rr[1] | asset_url -%}{%- endif -%}
+                {%- if rr[0] == '*' and vimg == blank and is_color -%}{%- assign vimg = rr[1] | asset_url -%}{%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+            {%- capture vhex -%}{%- if is_color -%}{% render 'nekova-color-hex', name: vname %}{%- endif -%}{%- endcapture -%}
+            {"label": {{ vname | json }}, "hex": {{ vhex | strip | json }}, "img": {{ vimg | json }}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    {%- endunless -%}
+    ]
+  {%- endcapture -%}
+  <script type="application/json" data-nl-product>
+    {
+      "unitName": {{ unit_name | json }},
+      "unitPlural": {{ unit_plural | json }},
+      "image": {{ hero_img | json }},
+      "money": {{ 1234500 | money_without_trailing_zeros | json }},
+      "options": {{ options_json }},
+      "variants": [{%- for variant in p.variants -%}{"id": {{ variant.id }}, "available": {{ variant.available | json }}, "price": {{ variant.price }}, "options": {{ variant.options | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+    }
+  </script>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="nl-reviews" data-nk-reviews>
+      <div class="nl-wrap" data-nk-reviews-inner>
+        {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+      </div>
+    </div>
+    {% render 'nekova-reviews-guard' %}
+  {%- endif -%}
+
+  {% render 'nekova-landing-content', product: p, key: key, part: 'bottom' %}
+
+  <div class="nl-sticky" data-nl-sticky aria-hidden="true">
+    {%- if hero_img != blank -%}<img src="{{ hero_img }}" alt="" width="1200" height="1200" loading="lazy">{%- endif -%}
+    <div><b>{{ p.title | escape }}</b><span data-nl-sticky-price>{{ unit_cents | money_without_trailing_zeros }}</span></div>
+    <a class="nl-btn nl-btn--primary" href="#nl-comprar" tabindex="-1">Comprar</a>
+  </div>
+</div>
+<script src="{{ 'nekova-landing.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Nekova · producto",
+  "tag": "section",
+  "class": "nekova-landing-section",
+  "blocks": [{ "type": "@app" }],
+  "settings": [
+    { "type": "paragraph", "content": "Página de producto con diseño de recorrido. Los textos están en scripts/build-landing.mjs. Precios, stock y variantes salen de Shopify; los packs del almohadón, de Configuración del tema → Nekova · promo pack." }
+  ]
+}
+{% endschema %}

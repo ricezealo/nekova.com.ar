@@ -13,6 +13,8 @@
     "nekova_whatsapp_message": "Hola Nekova, tengo una consulta.",
     "nekova_whatsapp_float": true,
     "nekova_email": "info@nekova.com.ar",
+    "nekova_pack_enabled": true,
+    "nekova_pack_handle": "almohadon-ergonomico-nekova",
     "nekova_promo_enabled": false,
     "nekova_promo_name": "Cyber Nekova",
     "nekova_promo_percent": 20,

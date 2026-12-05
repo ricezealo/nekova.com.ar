@@ -282,7 +282,7 @@ const orthopedicVariants = ['Gris', 'Azul marino'].map((color, index) => ({
 }));
 const orthopedicProduct = {
   id: 5500,
-  handle: 'cojin-ortopedico-u',
+  handle: 'almohadon-ergonomico-nekova',
   title: 'Almohadón Ergonómico en U de Espuma Viscoelástica',
   vendor: 'NEKOVA',
   price: 6480000,
@@ -297,7 +297,7 @@ const orthopedicProduct = {
   variants: orthopedicVariants,
   selected_or_first_available_variant: orthopedicVariants[0],
   description: '<p>Almohadón de asiento de espuma viscoelástica de recuperación lenta, con ranura en U para la zona del coxis, laterales elevados y frente en arco. Funda de malla transpirable y extraíble. Medidas: 48 × 38 × 12 cm. Disponible en gris y azul marino.</p>',
-  url: '/products/cojin-ortopedico-u',
+  url: '/products/almohadon-ergonomico-nekova',
   type: 'Confort y descanso',
   has_only_default_variant: false,
 };
@@ -455,7 +455,7 @@ const launchProducts = process.env.PREVIEW_ALL_PRODUCTS
   : [orthopedicProduct, insoleProduct, pillowProduct];
 const collection = { id: 1, handle: 'all', title: 'Todos los productos', description: '<p>Productos de ejemplo para la vista local.</p>', products: launchProducts, all_products_count: launchProducts.length, products_count: launchProducts.length, url: '/collections/all', image };
 const menuItems = [
-  { title: 'Almohadón Ergonómico', url: '/products/cojin-ortopedico-u', links: [] },
+  { title: 'Almohadón Ergonómico', url: '/products/almohadon-ergonomico-nekova', links: [] },
   { title: 'Plantillas Confort', url: '/products/plantillas-multitalle', links: [] },
   { title: 'Almohada Somnia', url: '/products/almohada-nekova-somnia', links: [] },
   { title: 'Sobre Nekova', url: '/pages/sobre-nekova', links: [] },
@@ -752,7 +752,7 @@ function accountPreview(pathname) {
   return `<section class="customer account page-width"><h1>${title}</h1>${content}</section>`;
 }
 
-async function renderPage(pathname, cartCounts = [], stockNotificationRegistered = false) {
+async function renderPage(pathname, cartCounts = [], stockNotificationRegistered = false, view = null) {
   if (pathname.startsWith('/account')) {
     const settings = { ...themeSettings, color_schemes: colors };
     const context = {
@@ -769,7 +769,9 @@ async function renderPage(pathname, cartCounts = [], stockNotificationRegistered
     };
     return renderLayout(context);
   }
-  const [templateName, resource] = templateFor(pathname);
+  let [templateName, resource] = templateFor(pathname);
+  // ?view=x usa la plantilla alternativa templates/<plantilla>.x.json, como Shopify.
+  if (view && /^[a-z0-9_-]+$/i.test(view) && existsSync(join(root, 'templates', `${templateName}.${view}.json`))) templateName = `${templateName}.${view}`;
   const templatePath = join(root, 'templates', `${templateName}.json`);
   if (!existsSync(templatePath)) {
     return `<!doctype html><meta charset="utf-8"><h1>Plantilla no disponible</h1><p>No existe templates/${templateName}.json en este tema.</p><a href="/">Volver al inicio</a>`;
@@ -780,7 +782,7 @@ async function renderPage(pathname, cartCounts = [], stockNotificationRegistered
     settings, shop, routes, cart: createCart(cartCounts), products, collections: { all: collection, frontpage: collection },
     stock_notification_registered: stockNotificationRegistered,
     collection: templateName === 'collection' ? collection : undefined,
-    product: templateName === 'product' ? resource : undefined,
+    product: templateName.split('.')[0] === 'product' ? resource : undefined,
     page: templateName.startsWith('page') ? resource : undefined,
     blog: templateName === 'blog' ? resource : undefined,
     article: templateName === 'article' ? resource : undefined,
@@ -905,6 +907,7 @@ createServer(async (request, response) => {
       url.pathname,
       cartCounts,
       url.searchParams.get('stock-notification') === 'registered',
+      url.searchParams.get('view'),
     );
     response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
     response.end(html);

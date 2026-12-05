@@ -12,7 +12,7 @@
   # Products with their own content. Add new products here and in the content block below.
   assign content_key = ''
   case featured_product.handle
-    when 'cojin-ortopedico-u'
+    when 'cojin-ortopedico-u', 'almohadon-ergonomico-nekova'
       assign content_key = 'cojin'
     when 'tapones-auditivos-silicona'
       assign content_key = 'tapones'
@@ -123,7 +123,7 @@
     {%- assign nk_gallery_alt = 'Tapones auditivos de silicona' -%}
     {%- assign nk_variant_images = 'blanco=product-media-tapones-03.jpg;*=product-media-tapones-01.jpg' -%}
     {%- assign nk_tagline = 'Silencio a tu medida.' -%}
-    {%- assign nk_combo_handle = 'cojin-ortopedico-u' -%}
+    {%- assign nk_combo_handle = 'almohadon-ergonomico-nekova' -%}
     {%- capture nk_assure_extra -%}<strong>4 tamaños de puntas</strong> para encontrar tu calce.{%- endcapture -%}
     {%- capture nk_returns_assure -%}<strong>10 días para devolverlos sin abrir.</strong> Por higiene, una vez abiertos no se aceptan devoluciones.{%- endcapture -%}
     {%- capture nk_returns_text -%}Tenés 10 días desde la compra para devolverlos, siempre que estén en su envase cerrado y sin uso. Por razones de higiene, una vez abiertos no se aceptan devoluciones. Si llegan con una falla de fábrica, te los cambiamos aunque estén abiertos. <a href="/pages/contact">Escribinos</a> para coordinarlo.{%- endcapture -%}
@@ -326,6 +326,7 @@
           {%- if has_discount -%}<s class="nk-price-was">{{ original_price | money_without_trailing_zeros }}</s>{%- endif -%}
           <span class="nekova-promo-scope"><span class="nk-price-current">{{ current_price | money_without_trailing_zeros }}</span>{% render 'nekova-promo-price', product: featured_product, price: current_price %}</span>
         </div>
+        {%- render 'nekova-pack-promo', product: featured_product -%}
         {%- assign transfer_percent = settings.nekova_transfer_percent | default: 0 -%}
         {%- if transfer_percent > 0 -%}
           {%- assign transfer_price = 100 | minus: transfer_percent | times: current_price | divided_by: 100 -%}

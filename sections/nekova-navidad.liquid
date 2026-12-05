@@ -1,0 +1,722 @@
+{%- comment -%}
+  Página de la promo de Navidad del almohadón (plantilla product.navidad → /products/almohadon-ergonomico-nekova?view=navidad).
+  Precio, mínimo, máximo y fecha de fin salen del grupo "Nekova · promo pack" de la configuración del tema.
+  El descuento real es un descuento automático de Shopify; esta página solo lo muestra y agrega al carrito.
+  Pasada la fecha de fin (o con la promo desactivada) muestra "La promo terminó" con link a la ficha normal.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  assign v = p.selected_or_first_available_variant
+  assign unit_cents = v.price
+  assign compare_cents = v.compare_at_price | default: 0
+  assign pack_min = settings.nekova_pack_min | default: 2
+  assign pack_max = settings.nekova_pack_max | default: 4
+  if pack_max < pack_min
+    assign pack_max = pack_min
+  endif
+  assign pack_cents = settings.nekova_pack_unit_price | default: 0 | times: 100
+  if pack_cents == 0
+    assign pack_cents = unit_cents
+  endif
+  assign pack_total = pack_cents | times: pack_min
+  assign pack_full = unit_cents | times: pack_min
+  assign pack_end = settings.nekova_pack_end
+  assign end_day = pack_end | slice: 8, 2
+  assign end_month = pack_end | slice: 5, 2
+  assign end_year = pack_end | slice: 0, 4
+  assign end_short = end_day | append: '/' | append: end_month
+  assign end_long = end_short | append: '/' | append: end_year
+  assign promo_on = settings.nekova_pack_enabled
+  assign installments = settings.nekova_installments_count | default: 0
+  assign installments_min = settings.nekova_installments_min | default: 0 | times: 100
+  assign free_from = settings.nekova_free_shipping_threshold | default: 0 | times: 100
+  assign hero_img = 'product-media-cojin-ortopedico-01.jpg' | asset_url
+  assign available_count = 0
+  for variant in p.variants
+    if variant.available
+      assign available_count = available_count | plus: 1
+    endif
+  endfor
+-%}
+
+<div class="nkx" id="nkx-{{ section.id }}" data-nkx data-nkx-end="{{ pack_end | escape }}" data-nkx-on="{{ promo_on }}" data-nkx-unit="{{ unit_cents }}" data-nkx-pack="{{ pack_cents }}" data-nkx-min="{{ pack_min }}" data-nkx-inst="{{ installments }}" data-nkx-inst-min="{{ installments_min }}" data-nkx-free="{{ free_from }}" data-nkx-cart="{{ routes.cart_url }}" data-nkx-add="{{ routes.cart_add_url }}.js">
+
+  <div class="nkx-bar" role="note">
+    <b class="nkx-lg">{{ settings.nekova_pack_name | escape }}:</b> {{ pack_min }} almohadones {{ pack_total | money_without_trailing_zeros }}
+    <span class="nkx-lg" aria-hidden="true">·</span><span class="nkx-lg">Termina en</span>
+    <span class="nkx-bar-cd"><span data-nkx-cd="d">--</span>d <span data-nkx-cd="h">--</span>h <span data-nkx-cd="m">--</span>m</span>
+    <span class="nkx-lg" aria-hidden="true">·</span><span class="nkx-lg">Solo en la tienda online</span>
+  </div>
+
+  {%- comment -%} Hero {%- endcomment -%}
+  <section class="nkx-hero" aria-labelledby="nkx-title-{{ section.id }}">
+    <div class="nkx-snow" aria-hidden="true">{% for i in (1..60) %}{% assign r1 = i | times: 37 | modulo: 100 %}{% assign r2 = i | times: 13 | modulo: 5 | plus: 2 %}{% assign r3 = i | times: 7 | modulo: 12 | plus: 9 %}{% assign r4 = i | times: 11 | modulo: 20 %}{% assign r5 = i | times: 29 | modulo: 80 | minus: 40 %}<i style="--x:{{ r1 }}%;--s:{{ r2 }}px;--t:{{ r3 }}s;--d:-{{ r4 }}s;--w:{{ r5 }}px"></i>{% endfor %}</div>
+    <div class="nkx-orns" aria-hidden="true">
+      {%- assign orns = '45,50,#c62a32,30,0|51,130,#e2b04a,24,.6|62,20,#2f5bff,20,1.1|90,110,#e2b04a,30,.3|96,40,#c62a32,24,.9' | split: '|' -%}
+      {%- for o in orns -%}
+        {%- assign c = o | split: ',' -%}
+        {%- assign size = c[3] | plus: 0 -%}
+        {%- assign len = c[1] | plus: 0 -%}
+        {%- assign half = size | divided_by: 2 -%}
+        {%- assign h = len | plus: size | plus: 8 -%}
+        {%- assign cy = len | plus: 8 | plus: half -%}
+        <div class="nkx-orn{% if forloop.index != 4 and forloop.index != 5 %} nkx-orn--desk{% endif %}" style="left:{{ c[0] }}%;--d:{{ c[4] }}s">
+          <svg width="{{ size }}" height="{{ h }}" viewBox="0 0 {{ size }} {{ h }}"><line x1="{{ half }}" y1="0" x2="{{ half }}" y2="{{ len }}" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/><rect x="{{ half | minus: 5 }}" y="{{ len }}" width="10" height="8" rx="2" fill="#e2b04a"/><circle cx="{{ half }}" cy="{{ cy }}" r="{{ half }}" fill="{{ c[2] }}"/><circle cx="{{ half | times: 0.7 }}" cy="{{ cy | minus: half | plus: 6 }}" r="{{ size | divided_by: 9 }}" fill="rgba(255,255,255,.55)"/></svg>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="nkx-shell nkx-hero-grid">
+      <div class="nkx-hero-copy">
+        <span class="nkx-pill"><b></b> {{ settings.nekova_pack_name | escape }} · hasta el {{ end_short }}</span>
+        <h1 id="nkx-title-{{ section.id }}" class="nkx-h1"><span>Esta Navidad,</span> <span class="nkx-gold">regalá o regalate</span> <span class="nkx-gold">comodidad.</span></h1>
+        <p class="nkx-lead">Hay regalos que se usan una vez y otros que acompañan cada momento. Uno para vos y otro para regalar, o los dos para quienes más querés.</p>
+        <div class="nkx-price">
+          <div><span class="nkx-price-lbl">{{ pack_min }} almohadones</span><strong>{{ pack_total | money_without_trailing_zeros }}</strong></div>
+          <s>{{ pack_full | money_without_trailing_zeros }}</s>
+          <span class="nkx-each">{{ pack_cents | money_without_trailing_zeros }} c/u</span>
+        </div>
+        <p class="nkx-note">
+          {%- if installments > 0 and pack_total >= installments_min -%}{% assign inst_price = pack_total | times: 1.0 | divided_by: installments | divided_by: 100 | ceil | times: 100 %}{{ installments }} cuotas sin interés de {{ inst_price | money_without_trailing_zeros }}{%- endif -%}
+          {%- if free_from > 0 and pack_total >= free_from %} · Envío gratis a todo el país{% endif -%}
+        </p>
+        <p class="nkx-only">{% render 'nekova-icon', icon: 'cart' %}<span>Exclusivo de nuestra tienda online, hasta el {{ end_long }} inclusive.</span></p>
+        <div class="nkx-ctas">
+          <a class="nkx-btn nkx-btn--red" href="#nkx-comprar">Quiero mis {{ pack_min }} almohadones {% render 'nekova-icon', icon: 'arrow-right' %}</a>
+          <a class="nkx-btn nkx-btn--ghost" href="#nkx-verdad">Miralo en video</a>
+        </div>
+      </div>
+      <div class="nkx-stage">
+        <div class="nkx-ring" aria-hidden="true"></div>
+        <div class="nkx-duo">
+          <img class="nkx-duo-a" src="{{ hero_img }}" alt="Almohadón Ergonómico Nekova" width="1200" height="1200" fetchpriority="high">
+          <img class="nkx-duo-b" src="{{ hero_img }}" alt="" width="1200" height="1200" aria-hidden="true">
+        </div>
+        <svg class="nkx-bow" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40 C 30 5, 5 15, 12 35 C 18 52, 45 48, 60 40Z" fill="#c62a32"/><path d="M60 40 C 90 5, 115 15, 108 35 C 102 52, 75 48, 60 40Z" fill="#c62a32"/><path d="M60 40 C 40 20, 20 22, 22 33 C 25 42, 45 42, 60 40Z" fill="#8e1c23" opacity=".5"/><path d="M60 40 C 80 20, 100 22, 98 33 C 95 42, 75 42, 60 40Z" fill="#8e1c23" opacity=".5"/><path d="M55 44 L 38 78 L 47 74 L 52 80 L 60 46Z M65 44 L 82 78 L 73 74 L 68 80 L 60 46Z" fill="#a8222a"/><ellipse cx="60" cy="40" rx="10" ry="9" fill="#e0363f"/></svg>
+        <span class="nkx-tag nkx-tag--1" style="--d:.9s"><i></i>Uno para vos, otro para regalar</span>
+        <span class="nkx-tag nkx-tag--2" style="--d:1.1s"><i></i>Funda lavable con cierre</span>
+        <span class="nkx-tag nkx-tag--3" style="--d:1.3s"><i></i>Envío gratis</span>
+      </div>
+    </div>
+  </section>
+
+  {%- capture lights -%}
+    <svg class="nkx-wire" viewBox="0 0 1000 44" preserveAspectRatio="none"><path d="M0 10 Q 25 30 50 10 T 100 10 T 150 10 T 200 10 T 250 10 T 300 10 T 350 10 T 400 10 T 450 10 T 500 10 T 550 10 T 600 10 T 650 10 T 700 10 T 750 10 T 800 10 T 850 10 T 900 10 T 950 10 T 1000 10" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="nkx-bulbs">{% assign bulb_colors = '#e2b04a,#c62a32,#7d9bff,#5ee6a8' | split: ',' %}{% for i in (1..28) %}{% assign bc = forloop.index0 | modulo: 4 %}{% assign bd = forloop.index0 | modulo: 5 | times: 0.3 %}<i style="--c:{{ bulb_colors[bc] }};--d:{{ bd }}s"></i>{% endfor %}</div>
+  {%- endcapture -%}
+  <div class="nkx-lights" aria-hidden="true">{{ lights }}</div>
+
+  {%- comment -%} Frase que se pinta al hacer scroll {%- endcomment -%}
+  <section class="nkx-say" data-nkx-say aria-label="Hay regalos que se usan una vez. Y otros, todos los días.">
+    <div class="nkx-say-pin"><div class="nkx-shell"><p data-nkx-say-text aria-hidden="true">Hay regalos que se usan una vez. <span>Y otros, todos los días.</span></p></div></div>
+  </section>
+
+  {%- comment -%} Regalá o regalate {%- endcomment -%}
+  <section class="nkx-gifts" id="nkx-regalo">
+    <div class="nkx-shell">
+      <div class="nkx-head nkx-rv">
+        <span class="nkx-eyebrow">Regalá o regalate</span>
+        <h2 class="nkx-h2">Uno para vos, <span class="nkx-red">otro para regalar.</span></h2>
+        <p>O los dos para regalar: a tus viejos, a tus abuelos o a alguien que pasa muchas horas sentado. Porque las personas que queremos también merecen que pensemos en su bienestar.</p>
+      </div>
+      <div class="nkx-gift-grid">
+        <article class="nkx-gift nkx-rv"><span class="nkx-ribbon">Para vos</span><div class="nkx-disc"><img src="{{ hero_img }}" alt="" width="1200" height="1200" loading="lazy"></div><h3>El tuyo</h3><p>Para tu silla de todos los días: la oficina, el comedor o el auto.</p></article>
+        <article class="nkx-gift nkx-rv" style="--d:.15s"><span class="nkx-ribbon nkx-ribbon--green">Para regalar</span><div class="nkx-disc"><img class="nkx-flip" src="{{ hero_img }}" alt="" width="1200" height="1200" loading="lazy"></div><h3>El de regalo</h3><p>Para mamá, papá, los abuelos o quien más quieras.</p></article>
+      </div>
+      <div class="nkx-gifts-total nkx-rv">
+        <p>Los {{ pack_min }} por <b>{{ pack_total | money_without_trailing_zeros }}</b>, solo hasta el {{ end_short }}.</p>
+        <a class="nkx-btn nkx-btn--red" href="#nkx-comprar">Quiero mis {{ pack_min }} almohadones {% render 'nekova-icon', icon: 'arrow-right' %}</a>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Donde lo usás {%- endcomment -%}
+  <section class="nkx-living">
+    <div class="nkx-shell nkx-living-grid">
+      <div class="nkx-rv">
+        <span class="nkx-eyebrow">Donde más lo necesites</span>
+        <h2 class="nkx-h2">Para cada <span class="nkx-red">rato sentado.</span></h2>
+        <p class="nkx-sub">Pensado para dar más comodidad al sentarse, ya sea en el sillón, la silla del comedor, la oficina o el auto.</p>
+        <ul class="nkx-checks">
+          <li>{% render 'nekova-icon', icon: 'check' %}Lo apoyás y te sentás, sin instalar nada</li>
+          <li>{% render 'nekova-icon', icon: 'check' %}Los laterales te mantienen en tu lugar</li>
+          <li>{% render 'nekova-icon', icon: 'check' %}Funda con cierre, se saca para lavarla</li>
+        </ul>
+        <a class="nkx-btn nkx-btn--red" href="#nkx-comprar">Quiero mis {{ pack_min }} almohadones {% render 'nekova-icon', icon: 'arrow-right' %}</a>
+      </div>
+      <div class="nkx-living-imgs">
+        <figure class="nkx-living-img nkx-rv" style="--d:.1s"><img src="{{ 'product-media-cojin-ortopedico-sillon-antes-despues.jpg' | asset_url }}" alt="Un hombre en el sillón sin el almohadón y con el almohadón" width="900" height="985" loading="lazy"></figure>
+        <figure class="nkx-living-img nkx-rv" style="--d:.25s"><img src="{{ 'product-media-cojin-ortopedico-sillon-tele.jpg' | asset_url }}" alt="Una mujer mirando la tele sentada en el sillón sobre el almohadón" width="900" height="985" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Por dentro {%- endcomment -%}
+  {%- assign steps = 'product-media-cojin-ortopedico-real-05.jpg::Ranura en U::El corte de atrás deja libre la zona del coxis, y los laterales elevados envuelven la cadera para que te sientes parejo.::Laterales elevados~Frente en arco||product-media-cojin-ortopedico-real-04.jpg::Funda con cierre::Malla transpirable que se saca en un minuto para lavarla.::Lavable~Transpirable||product-media-cojin-ortopedico-real-03.jpg::Espuma viscoelástica::Debajo de la funda, la espuma se adapta a tu forma cuando te sentás y, cuando te levantás, vuelve sola a su lugar en unos segundos.::Recupera su forma en 3 a 5 s~Hasta 170 kg' | split: '||' -%}
+  <section class="nkx-story nkx-dark">
+    <div class="nkx-shell">
+      <div class="nkx-head nkx-head--left nkx-rv"><span class="nkx-eyebrow">Por dentro</span><h2 class="nkx-h2">Tres detalles que <span class="nkx-gold">se sienten.</span></h2></div>
+      <div class="nkx-story-grid">
+        <div>
+          {%- for s in steps -%}
+            {%- assign f = s | split: '::' -%}
+            <article class="nkx-step{% if forloop.first %} is-on{% endif %}" data-nkx-step="{{ forloop.index0 }}">
+              <span class="nkx-step-n" aria-hidden="true">0{{ forloop.index }}</span>
+              <img class="nkx-step-img" src="{{ f[0] | asset_url }}" alt="" width="1200" height="1200" loading="lazy">
+              <h3>{{ f[1] }}</h3><p>{{ f[2] }}</p>
+              <div class="nkx-chips">{% assign chips = f[3] | split: '~' %}{% for c in chips %}<span>{{ c }}</span>{% endfor %}</div>
+            </article>
+          {%- endfor -%}
+        </div>
+        <div class="nkx-story-media" aria-hidden="true">
+          {%- for s in steps -%}{%- assign f = s | split: '::' -%}<img class="{% if forloop.first %}is-on{% endif %}" src="{{ f[0] | asset_url }}" alt="" width="1200" height="1200" loading="lazy">{%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Videos propios {%- endcomment -%}
+  <section class="nkx-real nkx-dark" id="nkx-verdad">
+    <div class="nkx-shell">
+      <div class="nkx-head nkx-head--left nkx-rv"><span class="nkx-eyebrow">Sin filtros</span><h2 class="nkx-h2">Así es <span class="nkx-gold">de verdad.</span></h2><p>Lo grabamos nosotros, en casa, con el mismo almohadón que te llega. Sin modelos ni efectos.</p></div>
+      <div class="nkx-real-grid">
+        {%- assign clips = 'cojin-real-silla::Lo apoyás y te sentás|cojin-real-espuma::La espuma vuelve a su forma|cojin-real-funda::Funda con cierre' | split: '|' -%}
+        {%- for clip in clips -%}
+          {%- assign f = clip | split: '::' -%}
+          {%- assign poster = f[0] | append: '-poster.jpg' -%}
+          {%- assign video = f[0] | append: '.mp4' -%}
+          <figure class="nkx-clip nkx-rv" style="--d:{{ forloop.index0 | times: 0.1 }}s"><video src="{{ video | asset_url }}" poster="{{ poster | asset_url }}" muted loop playsinline preload="none" data-nkx-autoplay aria-label="{{ f[1] }}"></video><figcaption>{{ f[1] }}</figcaption></figure>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Cuenta regresiva {%- endcomment -%}
+  <section class="nkx-countdown">
+    <div class="nkx-shell nkx-rv">
+      <span class="nkx-eyebrow nkx-eyebrow--white">Por tiempo limitado</span>
+      <h2 class="nkx-h2">La promo termina el {{ end_short }}.</h2>
+      <div class="nkx-cd-grid" role="timer" aria-live="off">
+        <div><b data-nkx-cd="d">--</b><span>Días</span></div>
+        <div><b data-nkx-cd="h">--</b><span>Horas</span></div>
+        <div><b data-nkx-cd="m">--</b><span>Minutos</span></div>
+        <div><b data-nkx-cd="s">--</b><span>Segundos</span></div>
+      </div>
+      <p>{{ pack_min }} Almohadones Ergonómicos Nekova por {{ pack_total | money_without_trailing_zeros }}, exclusivo comprando en nuestra tienda online.</p>
+      <a class="nkx-btn nkx-btn--white" href="#nkx-comprar">Aprovechar la promo</a>
+    </div>
+  </section>
+  <div class="nkx-lights nkx-lights--light" aria-hidden="true">{{ lights }}</div>
+
+  {%- comment -%} Compra {%- endcomment -%}
+  <section class="nkx-buy" id="nkx-comprar" data-nkx-buy>
+    <div class="nkx-shell nkx-buy-grid">
+      <div class="nkx-buy-visual nkx-rv"><span class="nkx-xn" data-nkx-xn>×{{ pack_min }}</span><img src="{{ hero_img }}" alt="{{ p.title | escape }}" width="1200" height="1200" loading="lazy" data-nkx-buy-img></div>
+      <form class="nkx-rv" style="--d:.1s" data-nkx-form novalidate>
+        <span class="nkx-eyebrow">{{ settings.nekova_pack_name | escape }}</span>
+        <h2 class="nkx-buy-title">Almohadón Ergonómico <span class="nkx-blue">Nekova</span></h2>
+        <p class="nkx-sub">Espuma viscoelástica, ranura en U y funda transpirable con cierre. 48 × 38 × 12 cm.</p>
+        <fieldset class="nkx-tiers">
+          <legend>¿Cuántos querés?</legend>
+          {%- for n in (pack_min..pack_max) -%}
+            {%- assign t_total = pack_cents | times: n -%}
+            {%- assign t_full = unit_cents | times: n -%}
+            {%- assign t_save = t_full | minus: t_total -%}
+            <label class="nkx-tier">
+              {%- if forloop.first %}<span class="nkx-badge">{{ settings.nekova_pack_name | escape }}</span>{% endif -%}
+              <input type="radio" name="nkx-qty" value="{{ n }}"{% if forloop.first %} checked{% endif %}>
+              <span><b>{{ n }} almohadones</b><small>{% if forloop.first %}Uno para vos y otro para regalar{% elsif forloop.last %}Para toda la familia{% else %}Para sumar uno más{% endif %}</small>{% if t_save > 0 %}<span class="nkx-save">Ahorrás {{ t_save | money_without_trailing_zeros }} · {{ pack_cents | money_without_trailing_zeros }} c/u</span>{% endif %}</span>
+              <span class="nkx-tier-price"><strong>{{ t_total | money_without_trailing_zeros }}</strong>{% if t_save > 0 %}<s>{{ t_full | money_without_trailing_zeros }}</s>{% endif %}</span>
+            </label>
+          {%- endfor -%}
+          <label class="nkx-tier">
+            <input type="radio" name="nkx-qty" value="1">
+            <span><b>1 almohadón</b><small>Precio normal, sin la promo</small></span>
+            <span class="nkx-tier-price"><strong>{{ unit_cents | money_without_trailing_zeros }}</strong>{% if compare_cents > unit_cents %}<s>{{ compare_cents | money_without_trailing_zeros }}</s>{% endif %}</span>
+          </label>
+        </fieldset>
+        {%- if available_count > 1 -%}
+          <div class="nkx-units" data-nkx-units></div>
+          <template data-nkx-unit-tpl>
+            <label class="nkx-unit"><span>Almohadón <b data-nkx-unit-n></b></span>
+              <select data-nkx-unit-select aria-label="Color del almohadón">
+                {%- for variant in p.variants -%}{%- if variant.available -%}<option value="{{ variant.id }}">{{ variant.title | escape }}</option>{%- endif -%}{%- endfor -%}
+              </select>
+            </label>
+          </template>
+        {%- endif -%}
+        <input type="hidden" data-nkx-variant value="{{ v.id }}">
+        <button class="nkx-btn nkx-btn--red nkx-buy-btn" type="submit" data-nkx-submit{% unless v.available %} disabled{% endunless %}>
+          {% render 'nekova-icon', icon: 'cart' %}<span data-nkx-submit-label>{% if v.available %}Agregar al carrito · {{ pack_total | money_without_trailing_zeros }}{% else %}Sin stock por ahora{% endif %}</span>
+        </button>
+        <p class="nkx-cuotas" data-nkx-cuotas></p>
+        <p class="nkx-error" data-nkx-error role="alert" hidden></p>
+        <p class="nkx-promo-only">{% render 'nekova-icon', icon: 'cart' %}<span>Promoción exclusiva de nuestra tienda online. Válida hasta el {{ end_long }} inclusive. El descuento se aplica solo en el carrito.</span></p>
+        <ul class="nkx-assure">
+          <li>{% render 'nekova-icon', icon: 'truck' %}<span><b>Envío gratis</b> en 2 a 5 días hábiles</span></li>
+          <li>{% render 'nekova-icon', icon: 'return' %}<span><b>10 días</b> para devolverlo</span></li>
+          <li>{% render 'nekova-icon', icon: 'shield' %}<span><b>6 meses</b> de garantía</span></li>
+          <li>{% render 'nekova-icon', icon: 'chat' %}<span><b>WhatsApp</b> antes y después</span></li>
+        </ul>
+      </form>
+    </div>
+  </section>
+
+  {%- comment -%} Cómo es comprar {%- endcomment -%}
+  <section class="nkx-steps nkx-dark">
+    <div class="nkx-shell">
+      <div class="nkx-head nkx-rv"><span class="nkx-eyebrow">Cómo es comprar</span><h2 class="nkx-h2">Simple, de punta a punta.</h2></div>
+      <ol class="nkx-steps-list">
+        <li class="nkx-rv"><b>Pagás seguro</b><p>Tarjeta, débito o Mercado Pago{% if installments > 0 %}, hasta {{ installments }} cuotas sin interés{% endif %}.</p></li>
+        <li class="nkx-rv" style="--d:.12s"><b>Lo despachamos</b><p>En el día si comprás antes de las 13:00hs, en días hábiles.</p></li>
+        <li class="nkx-rv" style="--d:.24s"><b>Te llega</b><p>Por Correo Argentino en 2 a 5 días hábiles, con seguimiento.</p></li>
+        <li class="nkx-rv" style="--d:.36s"><b>Lo probás</b><p>Si no te convence, tenés 10 días para devolverlo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  {%- comment -%} Preguntas {%- endcomment -%}
+  <section class="nkx-faq">
+    <div class="nkx-shell nkx-faq-grid">
+      <div class="nkx-rv">
+        <span class="nkx-eyebrow">Preguntas frecuentes</span>
+        <h2 class="nkx-h2">Antes de <span class="nkx-red">comprarlo.</span></h2>
+        {%- if settings.nekova_whatsapp != blank -%}
+          {%- assign wa = settings.nekova_whatsapp | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
+          <a class="nkx-btn nkx-btn--wa" href="https://wa.me/{{ wa }}?text={{ 'Hola! Tengo una consulta sobre la promo de Navidad del almohadón.' | url_encode }}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        {%- endif -%}
+      </div>
+      <div class="nkx-rv" style="--d:.1s">
+        <details><summary>¿Hasta cuándo vale la promo?</summary><p>Hasta el {{ end_long }} inclusive, o hasta agotar stock.</p></details>
+        <details><summary>¿Dónde vale la promo?</summary><p>Solo comprando en nuestra tienda online, nekova.com.ar. No vale en Mercado Libre ni en otros canales.</p></details>
+        <details><summary>¿Cómo se aplica el descuento?</summary><p>Solo: al agregar {{ pack_min }} o más almohadones al carrito, cada uno pasa a {{ pack_cents | money_without_trailing_zeros }}. Lo ves en el carrito antes de pagar.</p></details>
+        <details><summary>¿Llega antes de Navidad?</summary><p>Despachamos en el día si comprás antes de las 13:00hs en días hábiles, y llega por Correo Argentino en 2 a 5 días hábiles, con número de seguimiento. Comprando dentro de la promo tenés margen de sobra.</p></details>
+        <details><summary>¿Puedo llevar más de {{ pack_min }}?</summary><p>Sí, cada uno sale {{ pack_cents | money_without_trailing_zeros }} llevando {{ pack_min }} o más.</p></details>
+        <details><summary>¿Y si a quien se lo regalo no le convence?</summary><p>Tiene 10 días para devolverlo, completo y en perfecto estado. Además, tiene 6 meses de garantía por fallas de fábrica.</p></details>
+        <details><summary>¿Sirve para cualquier silla?</summary><p>Sí: el sillón del living, la silla del comedor, la de la oficina o el auto. Mide 48 × 38 × 12 cm. Soporta hasta 170 kg.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="nkx-final">
+    <div class="nkx-snow" aria-hidden="true">{% for i in (1..30) %}{% assign r1 = i | times: 41 | modulo: 100 %}{% assign r2 = i | times: 7 | modulo: 4 | plus: 2 %}{% assign r3 = i | times: 5 | modulo: 10 | plus: 9 %}{% assign r4 = i | times: 3 | modulo: 18 %}<i style="--x:{{ r1 }}%;--s:{{ r2 }}px;--t:{{ r3 }}s;--d:-{{ r4 }}s;--w:20px"></i>{% endfor %}</div>
+    <div class="nkx-shell nkx-rv"><h2>Esta Navidad,<em>regalá o regalate comodidad.</em></h2><a class="nkx-btn nkx-btn--white" href="#nkx-comprar">Quiero mis {{ pack_min }} almohadones</a></div>
+  </section>
+
+  <div class="nkx-sticky" data-nkx-sticky aria-hidden="true">
+    <img src="{{ hero_img }}" alt="" width="1200" height="1200" loading="lazy">
+    <div><b>{{ settings.nekova_pack_name | escape }}</b><span data-nkx-sticky-price>{{ pack_total | money_without_trailing_zeros }} · {{ pack_min }} almohadones</span></div>
+    <a class="nkx-btn nkx-btn--red" href="#nkx-comprar" tabindex="-1">Comprar</a>
+  </div>
+
+  <div class="nkx-hint" data-nkx-hint aria-hidden="true"><span>Seguí bajando</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+
+  <div class="nkx-over" data-nkx-over hidden>
+    <div role="dialog" aria-modal="true" aria-labelledby="nkx-over-{{ section.id }}">
+      <h2 id="nkx-over-{{ section.id }}">La {{ settings.nekova_pack_name | downcase | escape }} terminó.</h2>
+      <p>Gracias a todos los que regalaron comodidad. El almohadón sigue disponible a su precio de siempre.</p>
+      <a class="nkx-btn nkx-btn--blue" href="{{ p.url }}">Ver el almohadón</a>
+    </div>
+  </div>
+</div>
+
+{%- style -%}
+  .nkx { --nkx-red: #c62a32; --nkx-red-dark: #8e1c23; --nkx-gold: #e2b04a; --nkx-green: #1d5c3f; --nkx-navy: #0f1b3d; --nkx-cream: #fbf5ee; --nkx-ease: cubic-bezier(.2,.7,.2,1); color: var(--nekova-ink); font-family: var(--font-body-family); }
+  .nkx *, .nkx *::before, .nkx *::after { box-sizing: border-box; }
+  .nkx h1, .nkx h2, .nkx h3 { color: inherit; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight); letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+  .nkx p { margin: 0; }
+  .nkx-shell { margin-inline: auto; width: min(1280px, 100% - 3.2rem); }
+  @media (min-width: 990px) { .nkx-shell { width: min(1280px, 100% - 10rem); } }
+  .nkx-eyebrow { align-items: center; color: var(--nkx-red); display: inline-flex; font-size: 1.25rem; font-weight: 800; gap: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+  .nkx-eyebrow::before { background: currentColor; content: ""; height: 2px; width: 2.4rem; }
+  .nkx-dark .nkx-eyebrow, .nkx-eyebrow--white { color: var(--nkx-gold); }
+  .nkx-eyebrow--white { color: #fff; }
+  .nkx-h2 { font-size: clamp(3.2rem, 4.4vw, 5.4rem); margin-top: 1.6rem !important; }
+  .nkx-red { color: var(--nkx-red); }
+  .nkx-gold { color: var(--nkx-gold); }
+  .nkx-blue { color: var(--nekova-accent); }
+  .nkx-sub { color: var(--nekova-muted); font-size: 1.6rem; margin-top: 1.6rem !important; }
+  .nkx-head { margin: 0 auto 5.6rem; max-width: 72rem; text-align: center; }
+  .nkx-head--left { margin-left: 0; text-align: left; }
+  .nkx-head p { color: var(--nekova-muted); font-size: 1.75rem; margin-top: 2rem; }
+  .nkx-dark .nkx-head p { color: rgba(255,255,255,.7); }
+  .nkx-btn { align-items: center; border: 0; border-radius: 1.2rem; cursor: pointer; display: inline-flex; font: 700 1.6rem var(--font-body-family); gap: 1rem; justify-content: center; padding: 1.6rem 2.6rem; text-decoration: none; transition: transform .2s var(--nkx-ease), background .2s; }
+  .nkx-btn svg { height: 2rem; width: 2rem; }
+  .nkx-btn:focus-visible { outline: 2px solid var(--nekova-accent); outline-offset: 3px; }
+  .nkx-btn--red { background: var(--nkx-red); color: #fff; }
+  .nkx-btn--red:hover { background: var(--nkx-red-dark); transform: translateY(-2px); }
+  .nkx-btn--red:disabled { background: var(--nekova-muted); cursor: not-allowed; transform: none; }
+  .nkx-btn--ghost { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; color: #fff; }
+  .nkx-btn--white { background: #fff; color: var(--nkx-red); }
+  .nkx-btn--blue { background: var(--nekova-accent); color: var(--nekova-on-accent); }
+  .nkx-btn--wa { background: #0f7d70; color: #fff; margin-top: 2.4rem; }
+  .nkx-rv { opacity: 0; transform: translateY(3rem); transition: opacity .8s var(--nkx-ease), transform .8s var(--nkx-ease); transition-delay: var(--d, 0s); }
+  .nkx-rv.is-in { opacity: 1; transform: none; }
+
+  .nkx-bar { align-items: center; background: var(--nkx-red); color: #fff; display: flex; font-size: 1.35rem; font-weight: 700; gap: .8rem; justify-content: center; min-height: 4rem; overflow: hidden; padding: .6rem 1.6rem; white-space: nowrap; }
+  .nkx-bar b { font-weight: 800; }
+  .nkx-bar-cd { background: rgba(0,0,0,.22); border-radius: 999px; font-variant-numeric: tabular-nums; padding: .2rem 1rem; }
+  @media (max-width: 749px) { .nkx-lg { display: none; } .nkx-bar { font-size: 1.25rem; } }
+
+  .nkx-hero { background: radial-gradient(55% 60% at 75% 45%, rgba(198,42,50,.42), transparent 70%), radial-gradient(40% 40% at 8% 92%, rgba(47,91,255,.3), transparent 70%), var(--nkx-navy); color: #fff; overflow: hidden; padding: 8rem 0 7rem; position: relative; }
+  .nkx-hero-grid { align-items: center; display: grid; gap: 4rem; position: relative; z-index: 1; }
+  @media (min-width: 990px) { .nkx-hero-grid { grid-template-columns: 1.05fr 1fr; } }
+  .nkx-pill { align-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: rgba(255,255,255,.85); display: inline-flex; font-size: 1.3rem; font-weight: 700; gap: .8rem; padding: .6rem 1.4rem; }
+  .nkx-pill b { background: var(--nkx-gold); border-radius: 50%; box-shadow: 0 0 0 4px rgba(226,176,74,.25); height: .8rem; width: .8rem; }
+  .nkx-h1 { font-size: clamp(4rem, 6.2vw, 7.6rem); margin: 2.4rem 0 2rem !important; }
+  .nkx-h1 span { animation: nkx-up 1s var(--nkx-ease) both; display: block; }
+  .nkx-h1 span:nth-child(2) { animation-delay: .15s; }
+  .nkx-h1 span:nth-child(3) { animation-delay: .3s; }
+  @keyframes nkx-up { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+  .nkx-lead { color: rgba(255,255,255,.78); font-size: clamp(1.7rem, 1.6vw, 2rem); max-width: 54rem; }
+  .nkx-price { align-items: center; display: flex; flex-wrap: wrap; gap: 1.2rem 1.6rem; margin: 3rem 0 .6rem; }
+  .nkx-price-lbl { color: rgba(255,255,255,.8); display: block; font-size: 1.4rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .nkx-price strong { font: var(--font-heading-weight) clamp(4.4rem, 5vw, 5.6rem)/1 var(--font-heading-family); letter-spacing: -.02em; }
+  .nkx-price s { color: rgba(255,255,255,.55); font-size: 2rem; }
+  .nkx-each { background: var(--nkx-red); border-radius: 999px; font-size: 1.35rem; font-weight: 800; padding: .4rem 1.1rem; }
+  .nkx-note { color: rgba(255,255,255,.72); font-size: 1.5rem; }
+  .nkx-only { align-items: center; color: rgba(255,255,255,.88); display: flex; font-size: 1.45rem; font-weight: 700; gap: .8rem; margin-top: 1.4rem !important; }
+  .nkx-only svg { color: var(--nkx-gold); flex: none; height: 2rem; width: 2rem; }
+  .nkx-ctas { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 3rem; }
+  .nkx-stage { aspect-ratio: 1; margin-inline: auto; position: relative; width: min(54rem, 100%); }
+  .nkx .nkx-ring { display: block; }
+  .nkx-ring { animation: nkx-spin 60s linear infinite; border: 1px dashed rgba(255,255,255,.25); border-radius: 50%; inset: 0; position: absolute; }
+  @keyframes nkx-spin { to { transform: rotate(360deg); } }
+  .nkx-duo { background: radial-gradient(circle at 50% 40%, #fff, #f4eee6 72%); border-radius: 50%; box-shadow: 0 40px 120px rgba(198,42,50,.4); inset: 8%; overflow: hidden; position: absolute; }
+  .nkx-duo img { height: auto; mix-blend-mode: multiply; position: absolute; width: 56%; }
+  .nkx-duo-a { left: 1%; top: 16%; transform: rotate(-8deg); }
+  .nkx-duo-b { bottom: 16%; right: 1%; transform: rotate(-6deg) scaleX(-1); }
+  .nkx-bow { filter: drop-shadow(0 8px 14px rgba(0,0,0,.3)); left: 50%; position: absolute; top: 1%; transform: translateX(-50%); width: 26%; z-index: 2; }
+  .nkx-tag { align-items: center; animation: nkx-pop .7s var(--nkx-ease) both; animation-delay: var(--d); background: rgba(255,255,255,.96); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.25); color: var(--nekova-ink); display: inline-flex; font-size: 1.35rem; font-weight: 800; gap: .8rem; padding: .9rem 1.4rem; position: absolute; white-space: nowrap; z-index: 3; }
+  .nkx-tag i { background: var(--nkx-red); border-radius: 50%; height: .9rem; width: .9rem; }
+  .nkx-tag--1 { left: -2%; top: 10%; }
+  .nkx-tag--2 { right: -4%; top: 48%; }
+  .nkx-tag--3 { bottom: 8%; left: 6%; }
+  @keyframes nkx-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @media (max-width: 989px) { .nkx-stage { order: -1; width: min(40rem, 90%); } .nkx-tag { font-size: 1.2rem; padding: .7rem 1.1rem; } .nkx-tag--1, .nkx-tag--2 { display: none; } .nkx-hero { padding-top: 4rem; } }
+  .nkx-orns { height: 0; inset: 0 0 auto; pointer-events: none; position: absolute; z-index: 0; }
+  .nkx-orn { animation: nkx-swing 4.5s ease-in-out infinite alternate; animation-delay: var(--d); position: absolute; top: 0; transform-origin: top center; }
+  .nkx-orn svg { display: block; }
+  @keyframes nkx-swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  @media (max-width: 989px) { .nkx-orn--desk { display: none; } }
+  .nkx-snow { inset: 0; overflow: hidden; pointer-events: none; position: absolute; }
+  .nkx-snow i { animation: nkx-fall var(--t) linear infinite; animation-delay: var(--d); background: #fff; border-radius: 50%; height: var(--s); left: var(--x); opacity: .7; position: absolute; top: -2rem; width: var(--s); }
+  @keyframes nkx-fall { to { transform: translate(var(--w), 120vh); } }
+
+  .nkx-lights { background: var(--nkx-navy); color: rgba(255,255,255,.25); height: 4.4rem; overflow: hidden; position: relative; }
+  .nkx-lights--light { background: #fff; color: rgba(20,22,26,.25); }
+  .nkx-wire { height: 100%; inset: 0; position: absolute; width: 100%; }
+  .nkx-bulbs { display: flex; inset: 0; justify-content: space-between; padding: 0 1.6rem; position: absolute; }
+  .nkx-bulbs i { animation: nkx-blink 1.6s ease-in-out infinite alternate; animation-delay: var(--d); background: var(--c); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow: 0 0 12px var(--c); height: 1.6rem; margin-top: 1.4rem; width: 1.1rem; }
+  .nkx-bulbs i:nth-child(odd) { margin-top: 2.2rem; }
+  @keyframes nkx-blink { from { box-shadow: none; opacity: .35; } to { opacity: 1; } }
+
+  .nkx-say { height: 200vh; position: relative; }
+  .nkx-say-pin { display: grid; height: 100vh; place-items: center; position: sticky; top: 0; }
+  .nkx-say p { font: var(--font-heading-weight) clamp(3.4rem, 6vw, 8rem)/1.08 var(--font-heading-family); letter-spacing: -.03em; margin-inline: auto; max-width: 16ch; text-align: center; }
+  .nkx-say p span { opacity: .12; transition: opacity .25s; }
+  .nkx-say p span.is-on { opacity: 1; }
+  .nkx-say p span.nkx-hl.is-on { color: var(--nkx-red); }
+
+  .nkx-gifts { background: linear-gradient(180deg, #fff, var(--nkx-cream)); overflow: hidden; padding: 11rem 0; }
+  .nkx-gift-grid { display: grid; gap: 4rem; margin-inline: auto; max-width: 96rem; }
+  @media (min-width: 750px) { .nkx-gift-grid { grid-template-columns: 1fr 1fr; gap: 3.2rem; } .nkx-gift:nth-child(2) { margin-top: 6rem; } }
+  .nkx-gift { background: #fff; border-radius: 2.8rem; box-shadow: 0 30px 70px rgba(15,27,61,.12); padding: 4rem 3.2rem 3.2rem; position: relative; text-align: center; }
+  .nkx-disc { aspect-ratio: 1; background: radial-gradient(circle at 50% 40%, #fff, #eef1f7 72%); border-radius: 50%; display: grid; margin: 0 auto; place-items: center; width: 78%; }
+  .nkx-disc img { height: auto; mix-blend-mode: multiply; width: 80%; }
+  .nkx-flip { transform: scaleX(-1); }
+  .nkx-ribbon { background: var(--nkx-red); border-radius: 1.2rem; box-shadow: 0 10px 24px rgba(198,42,50,.35); color: #fff; font: var(--font-heading-weight) 2rem var(--font-heading-family); left: 50%; padding: .8rem 2.4rem; position: absolute; top: -1.6rem; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
+  .nkx-ribbon--green { background: var(--nkx-green); box-shadow: 0 10px 24px rgba(29,92,63,.35); transform: translateX(-50%) rotate(3deg); }
+  .nkx-gift h3 { font-size: 2.4rem; margin-top: 2.4rem; }
+  .nkx-gift p { color: var(--nekova-muted); font-size: 1.55rem; margin-top: .6rem; }
+  .nkx-gifts-total { margin-top: 5rem; text-align: center; }
+  .nkx-gifts-total p { font: var(--font-heading-weight) clamp(2.2rem, 3vw, 3.2rem) var(--font-heading-family); margin-bottom: 2rem; }
+  .nkx-gifts-total b { color: var(--nkx-red); }
+
+  .nkx-living { background: linear-gradient(180deg, var(--nkx-cream), #fff); padding: 10rem 0; }
+  .nkx-living-grid { align-items: center; display: grid; gap: 4.8rem; }
+  @media (min-width: 990px) { .nkx-living-grid { gap: 6rem; grid-template-columns: .9fr 1.3fr; } }
+  .nkx-living-imgs { align-items: start; display: grid; gap: 1.6rem; grid-template-columns: 1fr 1fr; }
+  .nkx-living-imgs .nkx-living-img:nth-child(2) { margin-top: 6rem; }
+  @media (max-width: 600px) { .nkx-living-imgs { grid-template-columns: 1fr; } .nkx-living-imgs .nkx-living-img:nth-child(2) { margin-top: 0; } }
+  .nkx-checks { display: grid; gap: 1.2rem; list-style: none; margin: 2.8rem 0 3.2rem; padding: 0; }
+  .nkx-checks li { align-items: center; display: flex; font-size: 1.6rem; font-weight: 700; gap: 1rem; }
+  .nkx-checks svg { color: var(--nkx-red); flex: none; height: 2.2rem; width: 2.2rem; }
+  .nkx-living-img { border-radius: 2.4rem; box-shadow: 0 30px 70px rgba(15,27,61,.18); margin: 0; overflow: hidden; }
+  .nkx-living-img img { display: block; height: auto; width: 100%; }
+
+  .nkx-dark { background: var(--nkx-navy); color: #fff; }
+  .nkx-story { padding: 11rem 0; }
+  .nkx-story-grid { display: grid; gap: 4rem; }
+  @media (min-width: 990px) { .nkx-story-grid { gap: 8rem; grid-template-columns: 1fr 1fr; } }
+  .nkx-step { min-height: 70vh; opacity: .3; padding: 4rem 0; position: relative; transition: opacity .4s; }
+  .nkx-step.is-on { opacity: 1; }
+  .nkx-step-n { color: var(--nkx-gold); display: block; font: var(--font-heading-weight) 2rem var(--font-heading-family); margin-bottom: 1.2rem; }
+  .nkx-step h3 { font-size: clamp(3rem, 3.4vw, 4.4rem); }
+  .nkx-step p { color: rgba(255,255,255,.75); font-size: 1.7rem; margin-top: 1.4rem; max-width: 46rem; }
+  .nkx-step-img { border-radius: 2rem; display: none; height: auto; margin-bottom: 2rem; width: 100%; }
+  .nkx-chips { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .nkx-chips span { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: 1.3rem; font-weight: 700; padding: .5rem 1.2rem; }
+  .nkx-story-media { aspect-ratio: 1; align-self: start; border-radius: 2.8rem; overflow: hidden; position: sticky; top: 14rem; }
+  .nkx-story-media img { height: 100%; inset: 0; object-fit: cover; opacity: 0; position: absolute; transform: scale(1.04); transition: opacity .6s, transform .8s var(--nkx-ease); width: 100%; }
+  .nkx-story-media img.is-on { opacity: 1; transform: none; }
+  @media (max-width: 989px) { .nkx-story-media { display: none; } .nkx-step { min-height: 0; opacity: 1; padding: 2.4rem 0; } .nkx-step-img { display: block; } }
+
+  .nkx-real { padding: 2rem 0 11rem; }
+  .nkx-real-grid { display: grid; gap: 1.6rem; }
+  @media (min-width: 750px) { .nkx-real-grid { grid-template-columns: repeat(3, 1fr); } }
+  .nkx-clip { aspect-ratio: 4 / 5; background: #000; border-radius: 2.4rem; margin: 0; overflow: hidden; position: relative; }
+  .nkx-clip video { height: 100%; object-fit: cover; width: 100%; }
+  .nkx-clip figcaption { background: linear-gradient(transparent, rgba(0,0,0,.7)); bottom: 0; font-weight: 800; inset-inline: 0; padding: 4rem 2rem 1.8rem; position: absolute; }
+
+  .nkx-countdown { background: radial-gradient(60% 80% at 50% 0%, rgba(255,255,255,.12), transparent 70%), var(--nkx-red); color: #fff; padding: 10rem 0; text-align: center; }
+  .nkx-cd-grid { display: flex; gap: 1.6rem; justify-content: center; margin: 4.4rem 0 3.2rem; }
+  .nkx-cd-grid div { background: rgba(0,0,0,.2); border-radius: 2rem; padding: 2rem 1rem 1.4rem; width: clamp(7.2rem, 14vw, 13rem); }
+  .nkx-cd-grid b { display: block; font: var(--font-heading-weight) clamp(3.6rem, 6vw, 7.2rem)/1 var(--font-heading-family); font-variant-numeric: tabular-nums; }
+  .nkx-cd-grid span { display: block; font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; margin-top: .8rem; opacity: .85; text-transform: uppercase; }
+  .nkx-countdown p { font-size: 1.6rem; margin: 0 auto 3.2rem; max-width: 60rem; }
+
+  .nkx-buy { background: linear-gradient(180deg, var(--nkx-cream), #fff 70%); padding: 10rem 0; scroll-margin-top: 8rem; }
+  .nkx-buy-grid { align-items: start; display: grid; gap: 4rem; }
+  @media (min-width: 990px) { .nkx-buy-grid { gap: 6rem; grid-template-columns: 1.1fr 1fr; } .nkx-buy-visual { position: sticky; top: 14rem; } }
+  .nkx-buy-visual { aspect-ratio: 1; background: #fff; border-radius: 2.8rem; box-shadow: 0 30px 80px rgba(198,42,50,.16); display: grid; overflow: hidden; place-items: center; position: relative; }
+  .nkx-buy-visual img { height: auto; max-height: 86%; mix-blend-mode: multiply; object-fit: contain; width: 82%; }
+  .nkx-xn { background: var(--nkx-red); border-radius: 999px; color: #fff; font: var(--font-heading-weight) 2rem var(--font-heading-family); left: 2rem; padding: .6rem 1.4rem; position: absolute; top: 2rem; transition: transform .4s var(--nkx-ease); }
+  .nkx-xn[data-one] { transform: scale(0); }
+  .nkx-buy-title { font-size: clamp(3rem, 3.8vw, 4.6rem); margin-top: 1.6rem !important; }
+  .nkx-tiers { border: 0; display: grid; gap: 1.2rem; margin: 3rem 0 0; padding: 0; }
+  .nkx-tiers legend { font-size: 1.45rem; font-weight: 800; margin-bottom: 1.2rem; padding: 0; }
+  .nkx-tier { align-items: center; background: #fff; border: 1.5px solid var(--nekova-line-strong); border-radius: 1.8rem; cursor: pointer; display: grid; gap: 1.4rem; grid-template-columns: auto 1fr auto; padding: 1.8rem 2rem; position: relative; transition: border-color .2s, box-shadow .2s; }
+  .nkx-tier:has(input:checked) { border-color: var(--nkx-red); box-shadow: 0 0 0 2px var(--nkx-red), 0 16px 40px rgba(198,42,50,.15); }
+  .nkx-tier input { accent-color: var(--nkx-red); height: 2rem; margin: 0; width: 2rem; }
+  .nkx-tier input:focus-visible { outline: 2px solid var(--nekova-accent); outline-offset: 2px; }
+  .nkx-tier b { display: block; font-size: 1.75rem; }
+  .nkx-tier small { color: var(--nekova-muted); display: block; font-size: 1.4rem; }
+  .nkx-save { background: var(--nekova-warm-soft); border-radius: 999px; color: var(--nkx-red); display: inline-block; font-size: 1.25rem; font-weight: 800; margin-top: .4rem; padding: .2rem .8rem; }
+  .nkx-tier-price { text-align: right; }
+  .nkx-tier-price strong { display: block; font: var(--font-heading-weight) 2.2rem var(--font-heading-family); }
+  .nkx-tier-price s { color: var(--nekova-muted); font-size: 1.3rem; }
+  .nkx-badge { background: var(--nkx-red); border-radius: 999px; color: #fff; font-size: 1.2rem; font-weight: 800; padding: .3rem 1.1rem; position: absolute; right: 2rem; top: -1.2rem; }
+  .nkx-units { display: grid; gap: 1rem; margin-top: 2.4rem; }
+  .nkx-unit { align-items: center; display: flex; font-size: 1.5rem; font-weight: 700; gap: 1.2rem; justify-content: space-between; }
+  .nkx-unit select { border: 1.5px solid var(--nekova-line-strong); border-radius: 1rem; font: 1.5rem var(--font-body-family); padding: .8rem 1.2rem; }
+  .nkx-buy-btn { font-size: 1.8rem; margin-top: 2.8rem; padding: 2rem; width: 100%; }
+  .nkx-cuotas { color: var(--nekova-muted); font-size: 1.45rem; margin-top: 1.2rem !important; text-align: center; }
+  .nkx-error { color: var(--nkx-red); font-size: 1.45rem; font-weight: 700; margin-top: 1rem !important; text-align: center; }
+  .nkx-promo-only { align-items: center; background: #fff; border: 1.5px dashed rgba(198,42,50,.45); border-radius: 1.4rem; display: flex; font-size: 1.4rem; font-weight: 700; gap: 1rem; margin-top: 2rem !important; padding: 1.2rem 1.6rem; }
+  .nkx-promo-only svg { color: var(--nkx-red); flex: none; height: 2.2rem; width: 2.2rem; }
+  .nkx-assure { display: grid; gap: 1.2rem; grid-template-columns: 1fr 1fr; list-style: none; margin: 2.4rem 0 0; padding: 0; }
+  .nkx-assure li { align-items: flex-start; background: #fff; border-radius: 1.4rem; box-shadow: 0 1px 0 var(--nekova-line); display: flex; font-size: 1.4rem; gap: 1rem; padding: 1.4rem 1.6rem; }
+  .nkx-assure svg { color: var(--nkx-red); flex: none; height: 2.2rem; width: 2.2rem; }
+
+  .nkx-steps { padding: 10rem 0; }
+  .nkx-steps-list { counter-reset: s; display: grid; gap: 3.2rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 990px) { .nkx-steps-list { gap: 1.6rem; grid-template-columns: repeat(4, 1fr); } }
+  .nkx-steps-list li { padding: 0 1rem; text-align: center; }
+  .nkx-steps-list li::before { background: var(--nkx-red); border-radius: 50%; content: counter(s); counter-increment: s; display: grid; font: var(--font-heading-weight) 2.4rem var(--font-heading-family); height: 6.4rem; margin: 0 auto 2rem; place-items: center; width: 6.4rem; }
+  .nkx-steps-list b { display: block; font-size: 1.8rem; }
+  .nkx-steps-list p { color: rgba(255,255,255,.72); font-size: 1.5rem; margin-top: .6rem; }
+
+  .nkx-faq { padding: 11rem 0; }
+  .nkx-faq-grid { display: grid; gap: 4rem; }
+  @media (min-width: 990px) { .nkx-faq-grid { grid-template-columns: 1fr 1.4fr; } }
+  .nkx-faq details { border-bottom: 1px solid var(--nekova-line); }
+  .nkx-faq summary { cursor: pointer; display: flex; font-size: 1.7rem; font-weight: 800; gap: 2rem; justify-content: space-between; list-style: none; padding: 2.2rem 0; }
+  .nkx-faq summary::-webkit-details-marker { display: none; }
+  .nkx-faq summary::after { color: var(--nkx-red); content: "+"; font-size: 2.4rem; line-height: 1; transition: transform .3s; }
+  .nkx-faq details[open] summary::after { transform: rotate(45deg); }
+  .nkx-faq summary:focus-visible { outline: 2px solid var(--nekova-accent); outline-offset: 2px; }
+  .nkx-faq details p { color: var(--nekova-muted); font-size: 1.55rem; padding: 0 0 2.2rem; }
+
+  .nkx-final { background: radial-gradient(60% 80% at 50% 100%, rgba(198,42,50,.5), transparent 70%), var(--nkx-navy); color: #fff; overflow: hidden; padding: 11rem 0 14rem; position: relative; text-align: center; }
+  .nkx-final h2 { font-size: clamp(3.8rem, 6vw, 7rem); margin-bottom: 4rem !important; }
+  .nkx-final h2 em { color: var(--nkx-gold); display: block; font-style: normal; }
+
+  .nkx-sticky { align-items: center; backdrop-filter: blur(10px); background: rgba(15,27,61,.96); border-radius: 1.8rem; bottom: 1.6rem; box-shadow: 0 20px 50px rgba(0,0,0,.3); color: #fff; display: flex; gap: 1.2rem; left: 50%; padding: 1rem 1rem 1rem 1.2rem; position: fixed; transform: translate(-50%, 160%); transition: transform .45s var(--nkx-ease); width: min(64rem, calc(100% - 2.4rem)); z-index: 80; }
+  .nkx-sticky.is-on { transform: translate(-50%, 0); }
+  body:has(.nkx-sticky.is-on) .nk-whatsapp { bottom: 9.6rem; transition: bottom .45s var(--nkx-ease), transform .2s, box-shadow .2s; }
+  .nkx-sticky img { background: #fff; border-radius: 1rem; height: 5rem; object-fit: contain; width: 5rem; }
+  .nkx-sticky div { flex: 1; font-size: 1.35rem; line-height: 1.25; min-width: 0; }
+  .nkx-sticky div b { display: block; font-size: 1.5rem; }
+  .nkx-sticky .nkx-btn { font-size: 1.5rem; padding: 1.3rem 2.2rem; }
+
+  .nkx-hint { align-items: center; background: var(--nkx-red); border-radius: 999px; bottom: 2.4rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); color: #fff; display: flex; font-size: 1.35rem; font-weight: 800; gap: .6rem; left: 50%; opacity: 0; padding: .9rem 1.6rem .9rem 1.8rem; pointer-events: none; position: fixed; transform: translate(-50%, 1rem); transition: opacity .35s, transform .35s var(--nkx-ease); z-index: 70; }
+  .nkx-hint.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .nkx-hint svg { animation: nkx-nudge 1.2s ease-in-out infinite; }
+  @keyframes nkx-nudge { 50% { transform: translateY(4px); } }
+  body:has(.nkx-sticky.is-on) .nkx-hint { bottom: 9.6rem; }
+  .nkx-say { height: 170vh; }
+  .nkx-over { backdrop-filter: blur(6px); background: rgba(15,27,61,.82); display: grid; inset: 0; padding: 2rem; place-items: center; position: fixed; z-index: 1000; }
+  .nkx-over[hidden] { display: none; }
+  .nkx-over > div { background: #fff; border-radius: 2.4rem; max-width: 52rem; padding: 4rem 3.2rem; text-align: center; }
+  .nkx-over h2 { font-size: 3.2rem; }
+  .nkx-over p { color: var(--nekova-muted); margin: 1.4rem 0 2.8rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nkx-snow, .nkx-orn { display: none; }
+    .nkx *, .nkx *::before, .nkx *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .nkx-rv { opacity: 1; transform: none; }
+    .nkx-say p span { opacity: 1; }
+  }
+{%- endstyle -%}
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-nkx]').forEach(function (root) {
+      if (root.dataset.nkxInitialized) return;
+      root.dataset.nkxInitialized = 'true';
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var $ = function (s) { return root.querySelector(s); };
+      var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+      var money = function (cents) { return '$' + Math.round(cents / 100).toLocaleString('es-AR'); };
+
+      // fin de la promo y cuenta regresiva
+      var end = new Date(root.dataset.nkxEnd).getTime();
+      var over = $('[data-nkx-over]');
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      var timer = null;
+      var tick = function () {
+        var left = end - Date.now();
+        if (root.dataset.nkxOn !== 'true' || isNaN(end) || left <= 0) {
+          if (over) over.hidden = false;
+          if (timer) clearInterval(timer);
+          return;
+        }
+        var s = Math.floor(left / 1000);
+        var v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+        $$('[data-nkx-cd]').forEach(function (el) { var k = el.dataset.nkxCd; el.textContent = k === 'd' ? v.d : pad(v[k]); });
+      };
+      tick();
+      timer = setInterval(tick, 1000);
+
+      // aparecer al entrar en pantalla
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+      $$('.nkx-rv').forEach(function (el) { io.observe(el); });
+
+      // pasos: se resalta el que está en el centro
+      var steps = $$('[data-nkx-step]'), stepImgs = $$('.nkx-story-media img');
+      var center = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var i = +e.target.dataset.nkxStep;
+          steps.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+          stepImgs.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      steps.forEach(function (s) { center.observe(s); });
+
+      // videos: solo cuando se ven
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var vd = e.target; if (e.isIntersecting && !reduce) { vd.preload = 'auto'; var p = vd.play(); if (p) p.catch(function () {}); } else vd.pause(); });
+      }, { threshold: .4 });
+      $$('[data-nkx-autoplay]').forEach(function (vd) { vio.observe(vd); });
+
+      // frase palabra por palabra
+      var say = $('[data-nkx-say]'), sayText = $('[data-nkx-say-text]'), words = [];
+      if (sayText) {
+        Array.prototype.slice.call(sayText.childNodes).forEach(function (n) {
+          var hl = n.nodeType === 1;
+          n.textContent.trim().split(/\s+/).filter(Boolean).forEach(function (w) { var s = document.createElement('span'); s.textContent = w + ' '; if (hl) s.className = 'nkx-hl'; words.push(s); });
+        });
+        sayText.textContent = '';
+        words.forEach(function (w) { sayText.appendChild(w); });
+      }
+
+      // barra fija abajo
+      var sticky = $('[data-nkx-sticky]'), buy = $('[data-nkx-buy]'), hero = $('.nkx-hero');
+      var hint = $('[data-nkx-hint]'), hintTimer = null, lastY = window.scrollY;
+      var pins = $$('[data-nkx-say], .nkx-story-grid');
+      var ticking = false;
+      var onScroll = function () {
+        ticking = false;
+        if (say) {
+          var r = say.getBoundingClientRect();
+          var pr = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
+          var n = reduce ? words.length : Math.round(pr * 1.25 * words.length);
+          words.forEach(function (w, i) { w.classList.toggle('is-on', i < n); });
+        }
+        if (sticky && buy && hero) {
+          var br = buy.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+          var inBuy = br.top < window.innerHeight * .85 && br.bottom > window.innerHeight * .15;
+          var show = hr.bottom < 0 && !inBuy;
+          sticky.classList.toggle('is-on', show);
+          sticky.setAttribute('aria-hidden', String(!show));
+          sticky.querySelector('a').tabIndex = show ? 0 : -1;
+        }
+        if (hint) {
+          var vh = window.innerHeight, y = window.scrollY;
+          var inPin = pins.some(function (el) { var rr = el.getBoundingClientRect(); return rr.top < vh * .3 && rr.bottom > vh * 1.15; });
+          if (inPin) {
+            if (Math.abs(y - lastY) > 2 || !hintTimer) { hint.classList.remove('is-on'); clearTimeout(hintTimer); hintTimer = setTimeout(function () { hint.classList.add('is-on'); }, 900); }
+          } else { clearTimeout(hintTimer); hintTimer = null; hint.classList.remove('is-on'); }
+          lastY = y;
+        }
+      };
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      onScroll();
+
+      // compra
+      var form = $('[data-nkx-form]');
+      if (!form) return;
+      var unit = +root.dataset.nkxUnit, pack = +root.dataset.nkxPack, min = +root.dataset.nkxMin;
+      var inst = +root.dataset.nkxInst, instMin = +root.dataset.nkxInstMin, free = +root.dataset.nkxFree;
+      var unitsBox = $('[data-nkx-units]'), tpl = $('[data-nkx-unit-tpl]');
+      var qty = function () { var c = form.querySelector('input[name="nkx-qty"]:checked'); return c ? +c.value : min; };
+      var total = function (n) { return n >= min ? n * pack : n * unit; };
+      var renderUnits = function () {
+        if (!unitsBox || !tpl) return;
+        var n = qty(), prev = $$('[data-nkx-unit-select]').map(function (s) { return s.value; });
+        unitsBox.innerHTML = '';
+        for (var i = 0; i < n; i++) {
+          var node = tpl.content.cloneNode(true);
+          node.querySelector('[data-nkx-unit-n]').textContent = i + 1;
+          var sel = node.querySelector('select');
+          if (prev[i]) sel.value = prev[i];
+          unitsBox.appendChild(node);
+        }
+      };
+      var update = function () {
+        var n = qty(), t = total(n), btn = $('[data-nkx-submit-label]');
+        if (btn && !$('[data-nkx-submit]').disabled) btn.textContent = 'Agregar al carrito · ' + money(t);
+        var parts = [];
+        if (inst > 0) parts.push(t >= instMin ? inst + ' cuotas sin interés de ' + money(Math.ceil(t / inst / 100) * 100) : inst + ' cuotas sin interés en compras desde ' + money(instMin));
+        if (free > 0) parts.push(t >= free ? 'Envío gratis' : 'Envío gratis desde ' + money(free));
+        $('[data-nkx-cuotas]').textContent = parts.join(' · ');
+        var xn = $('[data-nkx-xn]');
+        if (xn) { xn.textContent = '×' + n; if (n > 1) xn.removeAttribute('data-one'); else xn.setAttribute('data-one', ''); }
+        var sp = $('[data-nkx-sticky-price]');
+        if (sp) sp.textContent = money(t) + ' · ' + n + (n > 1 ? ' almohadones' : ' almohadón');
+      };
+      form.addEventListener('change', function (e) { if (e.target.name === 'nkx-qty') renderUnits(); update(); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var submit = $('[data-nkx-submit]'), err = $('[data-nkx-error]');
+        if (submit.disabled) return;
+        var n = qty(), ids = {};
+        var selects = $$('[data-nkx-unit-select]');
+        if (selects.length) selects.forEach(function (s) { ids[s.value] = (ids[s.value] || 0) + 1; });
+        else ids[$('[data-nkx-variant]').value] = n;
+        var items = Object.keys(ids).map(function (id) { return { id: +id, quantity: ids[id] }; });
+        submit.disabled = true; err.hidden = true;
+        fetch(root.dataset.nkxAdd, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: items }) })
+          .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
+          .then(function () { window.location.href = root.dataset.nkxCart; })
+          .catch(function (d) { submit.disabled = false; err.textContent = (d && d.description) || 'No pudimos agregarlo al carrito. Probá de nuevo o escribinos por WhatsApp.'; err.hidden = false; });
+      });
+      renderUnits(); update();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Nekova · Navidad",
+  "tag": "section",
+  "class": "nekova-navidad-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Página de la promo de Navidad del almohadón. Precio, mínimo, máximo y fecha de fin se configuran en Configuración del tema → Nekova · promo pack. El descuento real es un descuento automático de Shopify."
+    }
+  ]
+}
+{% endschema %}
