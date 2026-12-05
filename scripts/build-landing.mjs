@@ -133,9 +133,9 @@ const say = (a, b) => `<section class="say" data-say aria-label="${a} ${b}"><div
 const statsGrid = (stats) => `<div class="stats-grid">${stats.map(([n, suf, unit, label], i) => `<div class="stat rv" style="--d:${i * .1}s"><b data-count="${n}"${suf ? ` data-suffix="${suf}"` : ''}>${n}${suf}${unit ? `<small>${unit}</small>` : ''}</b><span>${label}</span></div>`).join('')}</div>`;
 const steps = () => `<section class="steps on-dark"><div class="wrap"><div class="head rv"><span class="eyebrow">Cómo es comprar</span><h2 class="sec-title">Simple, de punta a punta.</h2></div>
 <ol class="steps-list"><li class="rv"><b>Pagás seguro</b><p>Tarjeta, débito o Mercado Pago{% if nl_inst > 0 %}, hasta {{ nl_inst }} cuotas sin interés{% endif %}.</p></li><li class="rv" style="--d:.12s"><b>Lo despachamos</b><p>En el día si comprás antes de las 13:00hs, en días hábiles.</p></li><li class="rv" style="--d:.24s"><b>Te llega</b><p>Por Correo Argentino en 2 a 5 días hábiles, con seguimiento.</p></li><li class="rv" style="--d:.36s"><b>Lo probás</b><p>Si no te convence, tenés 10 días para devolverlo.</p></li></ol></div></section>`;
-const waBtn = `{% if nl_wa != blank %}<a class="btn wa" href="https://wa.me/{{ nl_wa }}?text={{ settings.nekova_whatsapp_message | default: 'Hola Nekova, tengo una consulta.' | url_encode }}" target="_blank" rel="noopener">${svg(IC.chat, 20)}Escribinos por WhatsApp</a>{% endif %}`;
-const faq = (items, title = 'Lo que nos *preguntan.', id = '') => `<section class="faq"${id ? ` id="${id}"` : ''}><div class="wrap faq-grid"><div class="rv"><span class="eyebrow">Preguntas frecuentes</span><h2 class="sec-title">${hl(title)}</h2>${waBtn}</div>
-<div class="rv" style="--d:.1s">${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
+const waBtn = (cls) => `{% if nl_wa != blank %}<a class="btn wa ${cls}" href="https://wa.me/{{ nl_wa }}?text={{ settings.nekova_whatsapp_message | default: 'Hola Nekova, tengo una consulta.' | url_encode }}" target="_blank" rel="noopener">${svg(IC.chat, 20)}Escribinos por WhatsApp</a>{% endif %}`;
+const faq = (items, title = 'Lo que nos *preguntan.', id = '') => `<section class="faq"${id ? ` id="${id}"` : ''}><div class="wrap faq-grid"><div class="rv"><span class="eyebrow">Preguntas frecuentes</span><h2 class="sec-title">${hl(title)}</h2>${waBtn('wa--desk')}</div>
+<div class="rv" style="--d:.1s">${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}${waBtn('wa--mob')}</div></div></section>`;
 const final = ([a, b], href, label) => `<section class="final"><div class="wrap rv"><h2>${a}<em>${b}</em></h2><a class="btn btn--white" href="${href}">${label}</a></div></section>`;
 const real = (r, title = 'Así es *de verdad.') => `<section class="real on-dark" id="nl-verdad"><div class="wrap"><div class="split-head rv"><div><span class="eyebrow">Sin filtros</span><h2 class="sec-title">${hl(title)}</h2></div><p class="sec-lead">${r.lead}</p></div>
 ${(() => { const clip = ([k, f, poster, cap], i) => k === 'v' ? `<figure class="clip rv" style="--d:${i * .1}s"><span class="rec">Real</span><video src="${A(f)}" poster="${A(poster)}" muted loop playsinline preload="none" data-autoplay aria-label="${cap}"></video><figcaption>${cap}</figcaption></figure>` : `<figure class="clip rv" style="--d:${i * .1}s"><img src="${A(f)}" alt="${cap}" loading="lazy" width="900" height="1125"><figcaption>${cap}</figcaption></figure>`;
@@ -326,6 +326,8 @@ body.nk-overlay .nl-hero { min-height: max(64rem, 100svh); padding-top: calc(var
 .nl-hint svg { animation: nl-nudge 1.2s ease-in-out infinite; }
 @keyframes nl-nudge { 50% { transform: translateY(4px); } }
 body:has(.nl-sticky.nl-on) .nl-hint { bottom: 10.4rem; }
+.nl-wa--mob { display: none; }
+@media (max-width: 989px) { .nl-wa--desk { display: none; } .nl-wa--mob { display: inline-flex; margin-top: 3.2rem; } }
 .nl-sticky div b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(.nl-sticky.nl-on) .nk-whatsapp { bottom: 9.6rem; transition: bottom .45s var(--nl-ease); }
 .nl-buy-form .nl-tiers { margin-top: 2.4rem; }

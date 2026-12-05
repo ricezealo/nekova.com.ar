@@ -282,7 +282,7 @@
         <h2 class="nkx-h2">Antes de <span class="nkx-red">comprarlo.</span></h2>
         {%- if settings.nekova_whatsapp != blank -%}
           {%- assign wa = settings.nekova_whatsapp | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
-          <a class="nkx-btn nkx-btn--wa" href="https://wa.me/{{ wa }}?text={{ 'Hola! Tengo una consulta sobre la promo de Navidad del almohadón.' | url_encode }}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <a class="nkx-btn nkx-btn--wa nkx-wa--desk" href="https://wa.me/{{ wa }}?text={{ 'Hola! Tengo una consulta sobre la promo de Navidad del almohadón.' | url_encode }}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
         {%- endif -%}
       </div>
       <div class="nkx-rv" style="--d:.1s">
@@ -293,6 +293,10 @@
         <details><summary>¿Puedo llevar más de {{ pack_min }}?</summary><p>Sí, cada uno sale {{ pack_cents | money_without_trailing_zeros }} llevando {{ pack_min }} o más.</p></details>
         <details><summary>¿Y si a quien se lo regalo no le convence?</summary><p>Tiene 10 días para devolverlo, completo y en perfecto estado. Además, tiene 6 meses de garantía por fallas de fábrica.</p></details>
         <details><summary>¿Sirve para cualquier silla?</summary><p>Sí: el sillón del living, la silla del comedor, la de la oficina o el auto. Mide 48 × 38 × 12 cm. Soporta hasta 170 kg.</p></details>
+        {%- if settings.nekova_whatsapp != blank -%}
+          {%- assign wa = settings.nekova_whatsapp | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
+          <a class="nkx-btn nkx-btn--wa nkx-wa--mob" href="https://wa.me/{{ wa }}?text={{ 'Hola! Tengo una consulta sobre la promo de Navidad del almohadón.' | url_encode }}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        {%- endif -%}
       </div>
     </div>
   </section>
@@ -349,6 +353,8 @@
   .nkx-btn--white { background: #fff; color: var(--nkx-red); }
   .nkx-btn--blue { background: var(--nekova-accent); color: var(--nekova-on-accent); }
   .nkx-btn--wa { background: #0f7d70; color: #fff; margin-top: 2.4rem; }
+  .nkx-wa--mob { display: none; }
+  @media (max-width: 989px) { .nkx-wa--desk { display: none; } .nkx-wa--mob { display: inline-flex; margin-top: 3.2rem; } }
   .nkx-rv { opacity: 0; transform: translateY(3rem); transition: opacity .8s var(--nkx-ease), transform .8s var(--nkx-ease); transition-delay: var(--d, 0s); }
   .nkx-rv.is-in { opacity: 1; transform: none; }
 

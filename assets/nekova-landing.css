@@ -347,6 +347,8 @@ body.nk-overlay .nl-hero { min-height: max(64rem, 100svh); padding-top: calc(var
 .nl-hint svg { animation: nl-nudge 1.2s ease-in-out infinite; }
 @keyframes nl-nudge { 50% { transform: translateY(4px); } }
 body:has(.nl-sticky.nl-on) .nl-hint { bottom: 10.4rem; }
+.nl-wa--mob { display: none; }
+@media (max-width: 989px) { .nl-wa--desk { display: none; } .nl-wa--mob { display: inline-flex; margin-top: 3.2rem; } }
 .nl-sticky div b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(.nl-sticky.nl-on) .nk-whatsapp { bottom: 9.6rem; transition: bottom .45s var(--nl-ease); }
 .nl-buy-form .nl-tiers { margin-top: 2.4rem; }
