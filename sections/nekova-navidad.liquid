@@ -146,6 +146,8 @@
       <div class="nkx-living-imgs">
         <figure class="nkx-living-img nkx-rv" style="--d:.1s"><img src="{{ 'product-media-cojin-ortopedico-sillon-antes-despues.jpg' | asset_url }}" alt="Un hombre en el sillón sin el almohadón y con el almohadón" width="900" height="985" loading="lazy"></figure>
         <figure class="nkx-living-img nkx-rv" style="--d:.25s"><img src="{{ 'product-media-cojin-ortopedico-sillon-tele.jpg' | asset_url }}" alt="Una mujer mirando la tele sentada en el sillón sobre el almohadón" width="900" height="985" loading="lazy"></figure>
+        <figure class="nkx-living-img nkx-rv" style="--d:.1s"><img src="{{ 'product-media-cojin-ortopedico-uso-sillas.jpg' | asset_url }}" alt="Una pareja mayor sentada sobre el almohadón, él en silla de ruedas y ella en una silla, y el almohadón en distintos asientos" width="900" height="985" loading="lazy"></figure>
+        <figure class="nkx-living-img nkx-rv" style="--d:.25s"><img src="{{ 'product-media-cojin-ortopedico-uso-auto.jpg' | asset_url }}" alt="Una pareja en el auto, ella sentada sobre el almohadón, y el almohadón en distintos asientos" width="900" height="1125" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -442,8 +444,10 @@
   .nkx-living-grid { align-items: center; display: grid; gap: 4.8rem; }
   @media (min-width: 990px) { .nkx-living-grid { gap: 6rem; grid-template-columns: .9fr 1.3fr; } }
   .nkx-living-imgs { align-items: start; display: grid; gap: 1.6rem; grid-template-columns: 1fr 1fr; }
-  .nkx-living-imgs .nkx-living-img:nth-child(2) { margin-top: 6rem; }
-  @media (max-width: 600px) { .nkx-living-imgs { grid-template-columns: 1fr; } .nkx-living-imgs .nkx-living-img:nth-child(2) { margin-top: 0; } }
+  .nkx-living-imgs .nkx-living-img:nth-child(even) { margin-top: 6rem; }
+  .nkx-living-imgs .nkx-living-img:nth-child(3) { margin-top: -2rem; }
+  .nkx-living-imgs .nkx-living-img:nth-child(4) { margin-top: 4rem; }
+  @media (max-width: 600px) { .nkx-living-imgs { gap: 1rem; } .nkx-living-imgs .nkx-living-img, .nkx-living-imgs .nkx-living-img:nth-child(n) { border-radius: 1.4rem; margin-top: 0; } }
   .nkx-checks { display: grid; gap: 1.2rem; list-style: none; margin: 2.8rem 0 3.2rem; padding: 0; }
   .nkx-checks li { align-items: center; display: flex; font-size: 1.6rem; font-weight: 700; gap: 1rem; }
   .nkx-checks svg { color: var(--nkx-red); flex: none; height: 2.2rem; width: 2.2rem; }

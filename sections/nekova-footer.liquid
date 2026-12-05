@@ -82,11 +82,18 @@
         <small>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. Todos los derechos reservados.</small>
         <a class="nk-footer-withdrawal" href="{{ routes.root_url }}pages/arrepentimiento">Botón de arrepentimiento</a>
       </div>
-      {%- if shop.enabled_payment_types.size > 0 -%}
+      {%- if shop.enabled_payment_types.size > 0 or settings.nekova_show_mercadopago -%}
         <ul class="nk-footer-payments" role="list" aria-label="Medios de pago">
           {%- for type in shop.enabled_payment_types -%}
             <li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
           {%- endfor -%}
+          {%- if settings.nekova_show_mercadopago -%}
+            {%- unless shop.enabled_payment_types contains 'maestro' -%}<li>{{ 'maestro' | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>{%- endunless -%}
+            <li><span class="nk-footer-paychip">Naranja X</span></li>
+            <li><span class="nk-footer-paychip">Cabal</span></li>
+            <li><span class="nk-footer-paychip nk-footer-paychip--mp">Mercado Pago</span></li>
+            <li><span class="nk-footer-paychip nk-footer-paychip--more">{% render 'nekova-icon', icon: 'card' %}y más tarjetas</span></li>
+          {%- endif -%}
         </ul>
       {%- endif -%}
     </div>
@@ -131,6 +138,11 @@
   .nk-footer a.nk-footer-withdrawal:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
   .nk-footer-payments { display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; margin: 0; padding: 0; }
   .nk-footer-payments svg { display: block; height: 2.4rem; width: auto; }
+  .nk-footer-payments { align-items: center; }
+  .nk-footer-paychip { align-items: center; background: #fff; border-radius: .4rem; color: var(--nekova-ink); display: inline-flex; font-size: 1.15rem; font-weight: 800; gap: .4rem; height: 2.4rem; padding: 0 .7rem; white-space: nowrap; }
+  .nk-footer-paychip--mp { background: #00a0e3; color: #fff; }
+  .nk-footer-paychip--more { background: transparent; border: 1px solid rgba(255, 255, 255, .35); color: #fff; font-weight: 700; }
+  .nk-footer-paychip svg { height: 1.6rem; width: 1.6rem; }
   @media screen and (max-width: 990px) {
     .nk-footer-shell { padding: 0 2.4rem; }
     .nk-footer-columns { gap: 4rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
