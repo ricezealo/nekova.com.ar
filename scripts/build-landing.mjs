@@ -221,7 +221,7 @@ writeFileSync(join(ROOT, 'snippets', 'nekova-landing-content.liquid'), snippet);
 
 // ---------------- home ----------------
 const homeOrder = ['almohadon', 'plantillas', 'somnia'];
-const themes = ['navy', 'soft', 'panel'];
+const themes = ['navy', 'navy', 'navy']; // las tres tarjetas de la home en azul oscuro
 const homeBody = () => {
   const trio = homeOrder.map((k, i) => { const p = PRODUCTS[k]; return `<a class="t${i + 1}" href="{{ routes.root_url }}products/${p.handle}"><img src="${A(p.homeImage || p.image)}" alt="${p.name}" width="1200" height="1200"><span>${p.short}</span></a>`; }).join('');
   const chapters = homeOrder.map((k, i) => { const p = PRODUCTS[k]; return `{%- assign hp = all_products['${p.handle}'] -%}<article class="chapter chapter--${themes[i]}" style="--i:${i}"><div class="chapter-card">
@@ -326,6 +326,7 @@ body.nk-overlay .nl-hero { min-height: max(64rem, 100svh); padding-top: calc(var
 .nl-hint svg { animation: nl-nudge 1.2s ease-in-out infinite; }
 @keyframes nl-nudge { 50% { transform: translateY(4px); } }
 body:has(.nl-sticky.nl-on) .nl-hint { bottom: 10.4rem; }
+@media (max-width: 989px) { .nl-chapter { position: relative; top: auto; margin-bottom: 2.4rem; } .nl-chapter-media { min-height: 0; padding: 2.4rem 0 0; } .nl-chapter-media .nl-disc { width: min(30rem, 76%); } }
 .nl-wa--mob { display: none; }
 @media (max-width: 989px) { .nl-wa--desk { display: none; } .nl-wa--mob { display: inline-flex; margin-top: 3.2rem; } }
 .nl-sticky div b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
