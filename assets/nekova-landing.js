@@ -127,7 +127,7 @@
     var packEnd = new Date(root.dataset.nlPackEnd).getTime();
     if (root.dataset.nlPackEnd && !isNaN(packEnd) && Date.now() > packEnd) {
       $$('[data-nl-pack]', form).forEach(function (t) { t.hidden = true; var i = t.querySelector('input'); if (i.checked) { i.checked = false; form.querySelector('input[name="nl-tier"]').checked = true; } });
-      if ($$('input[name="nl-tier"]', form).filter(function (i) { return !i.closest('[hidden]'); }).length < 2) { var fs = $('.nl-tiers', form); if (fs) fs.hidden = true; }
+      if ($$('input[name="nl-tier"]', form).filter(function (i) { return !i.closest('[hidden]'); }).length < 2) { var fs = $('.nl-tiers', form); if (fs) fs.hidden = true; var qw = $('[data-nl-qty-wrap]', form); if (qw) qw.hidden = false; }
     }
 
     var tierInput = function () { return form.querySelector('input[name="nl-tier"]:checked'); };

@@ -303,6 +303,7 @@ const base = `/* GENERADO por scripts/build-landing.mjs a partir de prototipos/s
 .nl img, .nl video { display: block; max-width: 100%; height: auto; }
 .nl h1, .nl h2, .nl h3 { color: inherit; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight, 600); letter-spacing: -.025em; line-height: 1.05; margin: 0; text-wrap: balance; }
 .nl p { margin: 0; }
+.nl [hidden] { display: none !important; }
 .nl :where(a) { color: inherit; }
 .nl a:focus-visible, .nl button:focus-visible, .nl summary:focus-visible, .nl input:focus-visible + i, .nl select:focus-visible { outline: 2px solid var(--nekova-accent); outline-offset: 3px; }
 `;

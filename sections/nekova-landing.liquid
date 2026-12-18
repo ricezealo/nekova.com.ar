@@ -53,6 +53,11 @@
       assign pack_max = pack_min
     endif
     assign pack_cents = settings.nekova_pack_unit_price | times: 100
+    assign now_s = 'now' | date: '%s' | plus: 0
+    assign end_s = settings.nekova_pack_end | date: '%s' | plus: 0
+    if end_s > 0 and now_s > end_s
+      assign pack_on = false
+    endif
   endif
 
   assign inst = settings.nekova_installments_count | default: 0
@@ -140,6 +145,8 @@
             {%- endcapture -%}
             {%- if tier_count > 1 -%}
               <fieldset class="nl-tiers"><legend>¿Cuántos{% if key == 'plantillas' %} pares{% endif %}?</legend>{{ tier_html }}</fieldset>
+              {%- comment -%} Por si los packs vencen con la página guardada en caché: el JS oculta la lista y muestra esto. {%- endcomment -%}
+              <div class="nl-qty" data-nl-qty-wrap hidden><span id="nl-qty-label-{{ section.id }}">Cantidad</span><div class="nl-qty-box"><button type="button" data-nl-qty-step="-1" aria-label="Restar uno">−</button><input type="number" min="1" max="10" value="1" data-nl-qty aria-labelledby="nl-qty-label-{{ section.id }}" inputmode="numeric"><button type="button" data-nl-qty-step="1" aria-label="Sumar uno">+</button></div></div>
             {%- else -%}
               <div class="nl-qty"><span id="nl-qty-label-{{ section.id }}">Cantidad</span><div class="nl-qty-box"><button type="button" data-nl-qty-step="-1" aria-label="Restar uno">−</button><input type="number" min="1" max="10" value="1" data-nl-qty aria-labelledby="nl-qty-label-{{ section.id }}" inputmode="numeric"><button type="button" data-nl-qty-step="1" aria-label="Sumar uno">+</button></div></div>
             {%- endif -%}
