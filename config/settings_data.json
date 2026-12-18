@@ -13,7 +13,7 @@
     "nekova_whatsapp_message": "Hola Nekova, tengo una consulta.",
     "nekova_whatsapp_float": true,
     "nekova_email": "info@nekova.com.ar",
-    "nekova_pack_enabled": true,
+    "nekova_pack_enabled": false,
     "nekova_pack_handle": "almohadon-ergonomico-nekova",
     "nekova_pack_name": "Promo de Navidad",
     "nekova_pack_min": 2,

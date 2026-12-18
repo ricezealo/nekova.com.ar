@@ -64,7 +64,7 @@
       { "type": "number", "id": "nekova_pack_unit_price", "label": "Precio por unidad con la promo (ARS)", "default": 49500 },
       { "type": "number", "id": "nekova_pack_max", "label": "Máximo de unidades en la página de la promo", "default": 4 },
       { "type": "text", "id": "nekova_pack_end", "label": "Fin (fecha y hora)", "info": "Formato 2026-12-15T23:59:59-03:00 (hora de Argentina). Tiene que coincidir con la fecha de fin del descuento.", "default": "2026-12-15T23:59:59-03:00" },
-      { "type": "text", "id": "nekova_pack_view", "label": "Plantilla de la página de la promo", "info": "La página de la promo es el producto con ?view=<esto>. Ej. navidad (plantilla product.navidad). Vacío: el aviso no lleva link.", "default": "navidad" }
+      { "type": "text", "id": "nekova_pack_view", "label": "Plantilla de la página de la promo", "info": "La página de la promo es el producto con ?view= y este nombre. Ej. navidad (plantilla product.navidad). Vacío: el aviso no lleva link.", "default": "navidad" }
     ]
   },
   {

@@ -8,8 +8,10 @@
   // franja de beneficios: en páginas con hero, justo debajo del hero
   var trust = document.querySelector('.nk-trust');
   var trustSection = trust ? trust.closest('.shopify-section') : null;
+  // En el editor de Shopify no se mueve: el editor detecta otra sección adentro de la home y avisa "HTML con errores".
+  var editor = window.Shopify && window.Shopify.designMode;
   if (overlay && trustSection) {
-    if (hero) hero.insertAdjacentElement('afterend', trustSection);
+    if (hero && !editor) hero.insertAdjacentElement('afterend', trustSection);
     trustSection.classList.add('nk-trust-moved');
   }
 

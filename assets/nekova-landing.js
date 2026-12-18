@@ -57,7 +57,6 @@
 
     // indicador "Seguí bajando": se ve mientras una parte queda fija al bajar
     var hint = $('[data-nl-hint]');
-    if (hint) document.body.appendChild(hint);
     var pinned = function () { return $$(mobile.matches ? '[data-nl-say]' : '[data-nl-say], [data-nl-hscroll].nl-is-pinned, [data-nl-chapters], .nl-story-grid'); };
     var hintTimer = null, lastY = window.scrollY, mobile = window.matchMedia('(max-width: 989px), (pointer: coarse)');
 
