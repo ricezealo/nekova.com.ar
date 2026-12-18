@@ -2,6 +2,8 @@
 (function () {
   var root = document.documentElement, body = document.body;
   var header = document.querySelector('.section-header');
+  // En el editor de Shopify, header y franja normales (uno debajo del otro): sin transparencia ni nada fijo encima del hero.
+  if (window.Shopify && window.Shopify.designMode) body.classList.remove('nk-overlay');
   var overlay = body.classList.contains('nk-overlay');
   var hero = document.querySelector('.nl-hero');
 
